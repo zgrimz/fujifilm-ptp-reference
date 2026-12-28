@@ -1,0 +1,92 @@
+{
+ "format": "fuji-settings-profile-package-v1",
+ "evidenceId": "xe5-20261220-settings-profile",
+ "evidenceKind": "owner_report_client_profile",
+ "evidenceTag": "Owner report: X-E5 fw 1.12, desktop-mapper settings map",
+ "source": {
+  "access": "private archive",
+  "archiveDirectory": "hardware-runs/settings-mapper-x-e5-2026-12-20",
+  "revision": "5f0f6377bf3f6d2e5225f7638f3b929845188e3d",
+  "inventory": "../xe5-20261220-sources.json",
+  "inventorySha256": "aff753483981e7b69d08aaad78d697c4821e2d60a1d4b78ef44ef70e2b45b0f1",
+  "profileSha256": "ed6fb88693856c32f054922a88bf0cf82852c1e1fd76dc71bbe7c6be170e0c4e",
+  "filesRead": 1,
+  "note": "The archive holds the run folder as the owner sent it. The desktop mapper that made it withholds identity itself: each settings file holds the header fields the analysis reads and the bytes that changed during the run, and zero everywhere else, the serial number included, and the bank names the run wrote over are filler. The maintainers rebuilt the profile from that folder with tools/settings_mapper.py analyze."
+ },
+ "camera": {
+  "model": "X-E5",
+  "firmware": "1.12",
+  "provenance": "the collecting program's record of GetDeviceInfo"
+ },
+ "client": {
+  "tool": "settings_mapper.py",
+  "version": "0.1",
+  "transport": "WPD",
+  "collectedBy": {
+   "tool": "desktop-mapper",
+   "version": "0.1.0"
+  }
+ },
+ "time": {
+  "profileGeneratedDate": "2026-12-20",
+  "timezone": "the analysis's local date, not the run's; the profile records no time of the run",
+  "timeOfDay": "left out",
+  "runDate": "2026-12-20"
+ },
+ "conditions": {
+  "autoUpdateCustomSetting": "off",
+  "autoUpdateProvenance": "the tester's answer, as the client recorded it",
+  "lens": null,
+  "usbMode": null,
+  "shootingBank": null
+ },
+ "coverage": {
+  "bank": 1,
+  "bankCount": 7,
+  "sweep": "standard",
+  "downloads": 285,
+  "completed": true,
+  "checksum": "found",
+  "fieldsByStatus": {
+   "mapped": 23
+  },
+  "byHand": {
+   "iso": {
+    "status": "mapped",
+    "values": 29,
+    "notOffered": 1
+   }
+  }
+ },
+ "interpretation": {
+  "profile.json": "the profile tools/settings_mapper.py analyze rebuilt from the run folder the collecting program saved, keys sorted and generated cut to its date; its schema is ../../tools/settings-profile.schema.json",
+  "by_hand": "labels are the values the tester said they set; nothing checked what the camera showed",
+  "comparison": "tools/settings_mapper.py --expect FILE compare profile.json compares it with a published layout"
+ },
+ "transform": {
+  "generator": "export.py",
+  "generatorSha256": "2663da1db8ecfb8e001feae377151034c67d99b8ff8742078061389fec40a773",
+  "sharedGenerator": "../settings_profile_package.py",
+  "sharedGeneratorSha256": "29f4ecadaee8d22aa392f69dfc91d810bfc606bbafc1f37a5d36154fce7212d5",
+  "sharedModules": {
+   "../settings_mapper_package.py": "db7114ee775764aa80d0d4d79f02e95ddff71eddfb36c53ac44aeff3e6f3e06d"
+  },
+  "originalUnchanged": true,
+  "reserialized": true,
+  "neverInTheProfile": [
+   "settings files",
+   "the serial number",
+   "bank names",
+   "the bank's values before the run",
+   "the tester's notes",
+   "the checksum's whole-file constant"
+  ],
+  "generatedFacts": "No times, conditions or observations are invented; AUTO UPDATE is labeled as the tester's answer."
+ },
+ "artifacts": {
+  "profile.json": {
+   "sha256": "9bb09ab37101bb835c9e61f7d45e571a38918e2dc36d0c653f48a723672ecf6e",
+   "bytes": 28750
+  }
+ }
+}

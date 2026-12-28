@@ -1,0 +1,1127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fujifilm-ptp-reference:settings-profile:1",
+  "title": "Settings-file profile v1",
+  "description": "profile.json as settings_mapper.py writes it: the layout of one body's settings backup file, learned by writing bank settings and comparing downloads. Every object is closed, so a profile that passes carries nothing the mapper doesn't write: no serial number, bank name, original bank value, whole-file checksum constant, or bytes outside the fields written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool",
+    "tool_version",
+    "generated",
+    "camera",
+    "method",
+    "run",
+    "file",
+    "volatile",
+    "changes_with_any_setting",
+    "checksum",
+    "layout",
+    "fields",
+    "wb_shift_entries",
+    "residue",
+    "unknowns"
+  ],
+  "properties": {
+    "tool": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The program that wrote the profile."
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transport": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The USB stack that reached the camera, such as libusb, ImageCaptureCore or WPD. settings_mapper.py doesn't write it for a run of its own, which always goes through bankprobe.py's libusb transport; its analyze copies it from a run another program collected."
+    },
+    "collected_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "tool_version"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "The program that ran the camera and saved the downloads, where it isn't the one that wrote the profile: settings_mapper.py analyze writes it for a run folder the desktop mapper collected."
+    },
+    "simulated": {
+      "type": "boolean",
+      "description": "True when the camera was simulated; such a profile describes no body. settings_mapper.py doesn't write it for a run of its own; its analyze copies it from a run another program collected."
+    },
+    "generated": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})?)?$",
+      "description": "When the profile was written; settings_mapper.py writes local time without an offset. A published profile keeps the date only."
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "firmware"
+      ],
+      "properties": {
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firmware": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "From GetDeviceInfo. Nothing that identifies the body."
+    },
+    "method": {
+      "type": "string"
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bank",
+        "bank_count",
+        "sweep",
+        "session_mode",
+        "auto_update",
+        "downloads",
+        "completed",
+        "stopped_reason"
+      ],
+      "properties": {
+        "bank": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "The bank written."
+        },
+        "bank_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sweep": {
+          "enum": [
+            "quick",
+            "standard",
+            "full",
+            null
+          ]
+        },
+        "session_mode": {
+          "enum": [
+            "session",
+            "reconnect",
+            "same",
+            null
+          ],
+          "description": "What happened before each download: a new PTP session, a new USB claim, or neither."
+        },
+        "auto_update": {
+          "enum": [
+            "on",
+            "off",
+            "unknown",
+            null
+          ],
+          "description": "AUTO UPDATE CUSTOM SETTING, as the operator reported it."
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Context the operator kept with the run, such as the lens attached."
+        },
+        "downloads": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "completed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "stopped_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "null means the run didn't record the item."
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "magic_ok"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "magic_ok": {
+          "type": "boolean",
+          "description": "Whether the file starts with FUJIFILMX-BACKUP."
+        },
+        "version": {
+          "type": "string"
+        },
+        "model_field": {
+          "type": "string"
+        },
+        "payload_start": {
+          "$ref": "#/$defs/hex"
+        },
+        "payload_length": {
+          "$ref": "#/$defs/hex"
+        },
+        "header_consistent": {
+          "type": "boolean",
+          "description": "Whether payload start plus length is the file size."
+        }
+      },
+      "description": "Header fields from the first download. The serial number's field is never read."
+    },
+    "volatile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ranges",
+        "learned_from_pairs"
+      ],
+      "properties": {
+        "ranges": {
+          "$ref": "#/$defs/ranges"
+        },
+        "learned_from_pairs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "Bytes that changed between downloads with nothing written between them."
+    },
+    "changes_with_any_setting": {
+      "$ref": "#/$defs/ranges",
+      "description": "Bytes that moved under three or more settings, so belong to none."
+    },
+    "checksum": {
+      "$ref": "#/$defs/checksum"
+    },
+    "layout": {
+      "$ref": "#/$defs/layout"
+    },
+    "fields": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "film_simulation",
+          "image_size",
+          "image_quality",
+          "d_range_priority",
+          "dynamic_range",
+          "highlight",
+          "shadow",
+          "color",
+          "sharpness",
+          "clarity",
+          "high_iso_nr",
+          "color_chrome",
+          "color_chrome_fx_blue",
+          "smooth_skin",
+          "grain",
+          "white_balance",
+          "kelvin",
+          "wb_shift_red",
+          "wb_shift_blue",
+          "mono_wc",
+          "mono_mg",
+          "lens_modulation_optimizer",
+          "color_space"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/field"
+      },
+      "description": "One entry per bank setting the run swept, keyed by the mapper's name for it."
+    },
+    "wb_shift_entries": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/hex"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/wbEntry"
+      },
+      "description": "Where each white balance mode keeps its shift pair, keyed by the mode's 0xD199 value."
+    },
+    "by_hand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "iso": {
+          "$ref": "#/$defs/handField"
+        }
+      },
+      "description": "Settings the operator set by hand, keyed by setting. settings_mapper.py analyze writes it only for a run whose steps another client recorded with values set by hand; its own map sets none."
+    },
+    "toning_tests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/toningTest"
+      },
+      "description": "What a map's tests of each Monochromatic Color setting found. A client that probes each setting before it sweeps it writes one entry per setting; settings_mapper.py analyze copies them from a run another program collected, and its own map runs no such tests."
+    },
+    "live_film_simulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "untouched",
+            "put back",
+            "not put back",
+            "unknown"
+          ],
+          "description": "Where the run left 0xD001 against its first reading of it: never written and as before, written and put back, not as before, or not known because the camera stopped answering."
+        },
+        "not_written_because": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why the run didn't write 0xD001, when it didn't."
+        }
+      },
+      "description": "Where a run that reads the live film simulation, 0xD001, left it. Never the value it read: that is the camera's own setting."
+    },
+    "residue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "changed_offsets",
+            "note"
+          ],
+          "properties": {
+            "changed_offsets": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/closedPlace"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "description": "Bytes a final download leaves different from the run's first, outside the volatile bytes and the checksum: the run's last final download, or, when values set by hand follow it with no final download after them, the last final download before them, as the note says. Null when the run has no baseline and final download."
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "hex": {
+      "type": "string",
+      "pattern": "^0x[0-9A-F]+$",
+      "description": "An unsigned number, such as an offset, a wire value or a response code."
+    },
+    "relative": {
+      "type": "string",
+      "pattern": "^[+-]0x[0-9A-F]+$",
+      "description": "An offset from the start of the written bank's record."
+    },
+    "storedBytes": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2})+$",
+      "description": "File bytes in file order, as lowercase hex."
+    },
+    "range": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/hex"
+        },
+        {
+          "$ref": "#/$defs/hex"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": false,
+      "description": "[start, end): end is exclusive."
+    },
+    "ranges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/range"
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "offset"
+      ],
+      "properties": {
+        "offset": {
+          "$ref": "#/$defs/hex",
+          "description": "From the start of the file."
+        },
+        "relative": {
+          "$ref": "#/$defs/relative"
+        },
+        "c1_offset": {
+          "$ref": "#/$defs/hex",
+          "description": "The same position in C1's record; absent when that would lie before the file's start."
+        },
+        "relative_to_name": {
+          "$ref": "#/$defs/relative",
+          "description": "From the written bank's name, when the record start isn't known."
+        }
+      }
+    },
+    "closedPlace": {
+      "$ref": "#/$defs/place",
+      "unevaluatedProperties": false
+    },
+    "checksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "found",
+            "ambiguous",
+            "not found",
+            "not determined",
+            "given",
+            "given, but it doesn't fit this run's changes"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "offsets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hex"
+          },
+          "minItems": 1
+        },
+        "transitions_fitted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transitions_with_changes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fit": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "high_u16_changed": {
+          "type": "boolean"
+        },
+        "width_fitted": {
+          "type": "array",
+          "items": {
+            "enum": [
+              2,
+              4
+            ]
+          },
+          "minItems": 1
+        },
+        "suspected_volatile": {
+          "$ref": "#/$defs/ranges"
+        },
+        "full_sum_constant": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "exclusions_tested",
+            "note"
+          ],
+          "properties": {
+            "exclusions_tested": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field_only",
+                "field_and_volatile"
+              ],
+              "properties": {
+                "field_only": {
+                  "type": "boolean"
+                },
+                "field_and_volatile": {
+                  "type": "boolean"
+                }
+              },
+              "description": "Whether one constant fits every download with only the checksum left out, and with the volatile bytes left out too."
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "description": "Whether a whole-file constant fits. The constant itself never appears here."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "found"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offset",
+              "offsets",
+              "transitions_fitted",
+              "transitions_with_changes",
+              "fit",
+              "rule",
+              "high_u16_changed",
+              "width_fitted"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "given",
+                  "given, but it doesn't fit this run's changes"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offset",
+              "transitions_fitted",
+              "transitions_with_changes",
+              "rule"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "not found",
+                  "not determined"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name_mapped"
+      ],
+      "properties": {
+        "name_mapped": {
+          "type": "boolean"
+        },
+        "name_offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "name_probes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "written",
+              "found_at"
+            ],
+            "properties": {
+              "written": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The probe name's length; the probes are synthetic."
+              },
+              "found_at": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/hex"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "next_byte": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/hex"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "name_encoding": {
+          "type": "string"
+        },
+        "last_blocks_layout": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assumption",
+            "consistent_with_name"
+          ],
+          "properties": {
+            "assumption": {
+              "type": "string"
+            },
+            "consistent_with_name": {
+              "type": "boolean"
+            }
+          }
+        },
+        "record_start_target": {
+          "$ref": "#/$defs/hex"
+        },
+        "record_start_c1": {
+          "$ref": "#/$defs/hex"
+        },
+        "record_start_source": {
+          "type": "string"
+        },
+        "name_relative": {
+          "$ref": "#/$defs/relative"
+        },
+        "stride_measured": {
+          "type": "string",
+          "description": "Hex when whole, else a decimal."
+        },
+        "stride_check_bank": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "status"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/hex",
+          "description": "The bank property written."
+        },
+        "status": {
+          "enum": [
+            "mapped",
+            "skipped",
+            "no change found in the file",
+            "no accepted write"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "preconditions": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/hex"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/hex"
+          },
+          "description": "Other bank properties written first, and the values written."
+        },
+        "refused": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wire",
+              "rc"
+            ],
+            "properties": {
+              "wire": {
+                "$ref": "#/$defs/hex"
+              },
+              "rc": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
+        },
+        "not_matched_on_read_back": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wire",
+              "read",
+              "outcome"
+            ],
+            "properties": {
+              "wire": {
+                "$ref": "#/$defs/hex"
+              },
+              "read": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/hex"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "outcome": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "relative": {
+          "$ref": "#/$defs/relative"
+        },
+        "c1_offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "relative_to_name": {
+          "$ref": "#/$defs/relative"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "changed_with_field": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/closedPlace"
+          },
+          "description": "Bytes that changed in exactly the field's writes."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "wire",
+              "stored"
+            ],
+            "properties": {
+              "wire": {
+                "$ref": "#/$defs/hex",
+                "description": "The value written."
+              },
+              "value": {
+                "type": "number",
+                "description": "The value as the camera's menu shows it."
+              },
+              "label": {
+                "type": "string"
+              },
+              "stored": {
+                "$ref": "#/$defs/storedBytes",
+                "description": "The field's bytes after the write."
+              },
+              "copies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/storedBytes"
+                },
+                "description": "Each changed_with_field byte after the write, in the same order."
+              },
+              "read_back": {
+                "$ref": "#/$defs/hex",
+                "description": "Present when the property read back other than written."
+              }
+            }
+          },
+          "description": "Only values the run wrote; never the bank's original."
+        },
+        "same_wire_different_bytes": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/hex"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/storedBytes"
+            }
+          }
+        },
+        "transform": {
+          "type": "string"
+        },
+        "also_changed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place",
+            "required": [
+              "times"
+            ],
+            "properties": {
+              "times": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "unevaluatedProperties": false
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "mapped"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offset",
+              "width",
+              "values"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "skipped"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ]
+    },
+    "handField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "mapped",
+            "no change found in the file"
+          ]
+        },
+        "offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "relative": {
+          "$ref": "#/$defs/relative"
+        },
+        "c1_offset": {
+          "$ref": "#/$defs/hex"
+        },
+        "relative_to_name": {
+          "$ref": "#/$defs/relative"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "changed_with_field": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/closedPlace"
+          },
+          "description": "Bytes that changed with every value the operator saved."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "stored"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The value as the camera's menu showed it when the operator set it."
+              },
+              "stored": {
+                "$ref": "#/$defs/storedBytes",
+                "description": "The field's bytes after the value was saved."
+              },
+              "copies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/storedBytes"
+                },
+                "description": "Each changed_with_field byte after the write, in the same order."
+              }
+            }
+          },
+          "description": "Only values the operator set during the run; never the bank's original."
+        },
+        "not_offered": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Values the operator reported the camera doesn't offer."
+        },
+        "also_changed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place",
+            "required": [
+              "times"
+            ],
+            "properties": {
+              "times": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "unevaluatedProperties": false
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "mapped"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "offset",
+              "width",
+              "values"
+            ]
+          }
+        }
+      ],
+      "description": "A setting with no bank property, which the operator set on the camera and saved into the run's bank, with a download before and after each value."
+    },
+    "toningTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "property",
+        "key",
+        "A",
+        "B",
+        "C",
+        "finding"
+      ],
+      "properties": {
+        "property": {
+          "$ref": "#/$defs/hex",
+          "description": "The bank property tested."
+        },
+        "key": {
+          "enum": [
+            "mono_wc",
+            "mono_mg"
+          ]
+        },
+        "A": {
+          "enum": [
+            "mapped",
+            "accepted, no change in the file",
+            "not read back",
+            "refused",
+            "no probe"
+          ],
+          "description": "One write a step from the held value, with the bank at a monochrome simulation that offers toning and 0xD001 left as it was. mapped: answered OK, read back, and bytes of the file changed with it and changed back when the value was put back."
+        },
+        "B": {
+          "enum": [
+            "part of every test",
+            "skipped"
+          ],
+          "description": "Test A after a new session: part of every test where the client opens a session before each download, skipped where it can't open one."
+        },
+        "B_reason": {
+          "type": "string"
+        },
+        "C": {
+          "enum": [
+            "mapped",
+            "accepted, no change in the file",
+            "not read back",
+            "refused",
+            "not run"
+          ],
+          "description": "Test A with 0xD001 set to the same simulation as well, run only when the camera didn't take Test A's write."
+        },
+        "C_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why Test C wasn't run, when it wasn't."
+        },
+        "finding": {
+          "type": "string",
+          "description": "What the tests say about 0xD001, no further than they go."
+        }
+      },
+      "description": "One Monochromatic Color setting's tests. The sweep in fields follows only a test whose write the camera took."
+    },
+    "wbPart": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/place",
+          "required": [
+            "bytes"
+          ],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "unevaluatedProperties": false
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "rc"
+          ],
+          "properties": {
+            "status": {
+              "const": "write refused"
+            },
+            "rc": {
+              "$ref": "#/$defs/hex"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "const": "no change found in the file"
+            }
+          }
+        }
+      ]
+    },
+    "wbEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "red": {
+          "$ref": "#/$defs/wbPart"
+        },
+        "blue": {
+          "$ref": "#/$defs/wbPart"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,752 @@
+{
+ "format": "private-source-inventory-v1",
+ "inventoryId": "xt50-20261117-bluetooth",
+ "retrievalDateLocal": "2026-12-28",
+ "archive": "maintainers' private archive",
+ "revision": "a68e06d06e66a43a42bdec5318914faa5ae403d4",
+ "directory": "hardware-runs/bluetooth-gates-x-t50-2026-11-17",
+ "access": "private",
+ "originalsIncluded": false,
+ "retrievedDirectoryFileCount": 127,
+ "inventoryScope": "Every file of the directory except four USB bank backups, which hold little beside the banks' names and values: the folder README, the test records, the Bluetooth backups, the original and sent files of the edited restores, the packet logs of XApp and of the maintainers' iOS client with their decoded attribute traffic and the decoding script, the client's USB property reports, and the maker-note tags of three photographs, which aren't kept. The runs are from 2026-11-16 to 2026-12-07 in the maintainers' local time; the dates in file names are UTC, so they run from 2026-11-17 to 2026-12-08. A file whose archive name carries a UTC time is named by its UTC date and its place in time order among the directory's files of the same kind from that date; the files of one backup or one restore share a number. The two capture folders whose archive names end in a time are numbered in time order, and the photo tag files in the order of their camera file names. Hashes identify entire evidence files, not device identities.",
+ "artifacts": [
+  {
+   "path": "README.md",
+   "bytes": 51078,
+   "sha256": "3068c9dea515142d0117ed79943239a26450fe2f8e7c12409c27d33faed908fb",
+   "gitBlob": "4ad94a317817cf0ffc7a8822da2cecd996d2b207"
+  },
+  {
+   "path": "app-capture-1/app-att-decoded.txt",
+   "bytes": 8389,
+   "sha256": "8b5d93119c9ee621c5fd8bd61092e8ba299746396657607a911e243d015b9958",
+   "gitBlob": "1632e1448fbb3ed037dbca18f31129232ebe982d"
+  },
+  {
+   "path": "app-capture-1/bluetoothd-hci-latest.pklg",
+   "bytes": 618933,
+   "sha256": "a4b5c58b1b1941e7b47cb5cee972ad9300bad6221252839fab72b8f61677428f",
+   "gitBlob": "5943dc5a3481a8d87f9c5076db0e85e2e7bf5008"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-1.bin",
+   "bytes": 70524,
+   "sha256": "483127d7248b229daa069fa6d54bdc62215dd297e6f0b161ae9b31d24230d02b",
+   "gitBlob": "9660c5257cc1ad7aadb4f99d101f9540d775fa59"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-1.zlib",
+   "bytes": 1763,
+   "sha256": "3a84a552826bad97c0a2c659e221c650059d6a732a131e6cc5fd8e82399fd385",
+   "gitBlob": "cacc923619ff24e2ce5f2258364c8aa2cef4b29d"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-2.bin",
+   "bytes": 70524,
+   "sha256": "c21b921194756239d9de49befc4fbf29f7aa58dc6ec80c29713b4f886c1030b6",
+   "gitBlob": "4fc59df79a9cf2a42db945eaad76770d17193f4b"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-2.zlib",
+   "bytes": 1760,
+   "sha256": "19b4f7cb8d6f22ba6fad9820b70733906c0e90615ed7409e83e3455dada9099a",
+   "gitBlob": "6df3a5a09d5e15753539faafbd57cb6895473283"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-3.bin",
+   "bytes": 70524,
+   "sha256": "86212c9c1afd01a1fd40498701a476fde50a986c210423dc77febc246470ff06",
+   "gitBlob": "8af2efe9cf8155109caf905bc64028ab9a2dcdd8"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-3.zlib",
+   "bytes": 1759,
+   "sha256": "92d3af543c2a59de7c391a8bebe4f3644d09490234f041cb648585ff52b620bc",
+   "gitBlob": "3b2034be47fa2fa8c6a43c3e9c087702e25cfddc"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-4.bin",
+   "bytes": 70524,
+   "sha256": "5c535d4f1f8dfff7ad37f16d80aa0c6aeb681a0469670cff14bbb9e847ee5dbe",
+   "gitBlob": "8597b114bec5f77a18a608c03174037f22050ad8"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-4.zlib",
+   "bytes": 1761,
+   "sha256": "76cb2e9ff441d71beede5e77557294ef43f85dbe42c41569a189f0643dec443b",
+   "gitBlob": "3162607e4af98082100c60f03e567877efbaab2a"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-5.bin",
+   "bytes": 70524,
+   "sha256": "19489553ec7a3fa74c99a189d6bae82ff8c5525424bfb0036f4592e4935db2d9",
+   "gitBlob": "045a58a93bae6652c805fad2233a581bf9681ccf"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-17-5.zlib",
+   "bytes": 1761,
+   "sha256": "fd75f57a7f68dd91fd2c024f2cf25d0220113aebfdee856944b171471884c29f",
+   "gitBlob": "9de8b21f860c44300403275e177537027b1562ee"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-1.bin",
+   "bytes": 70524,
+   "sha256": "0cd62e9119e546a309e12e1a1580d3a47786da71b6474bd10a28f355e6365c94",
+   "gitBlob": "9f9d3779fabf5305aa1b33cd020ca30f643dc4ca"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-1.zlib",
+   "bytes": 1761,
+   "sha256": "ed5ab98f7d4dbf00e0b61745aeb17e692e08b06e8cb684426c8248952745e28a",
+   "gitBlob": "ea22fd267ea7d0e30f0e85653d75167db9312bd9"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-2.bin",
+   "bytes": 70524,
+   "sha256": "2746145cf3e57a6aa371b91f4cb7afaae156b099a1beeb3f0a945ca29434f7d6",
+   "gitBlob": "14fe5f245bc2ef3dba250d16d50a1d06b44aa944"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-2.zlib",
+   "bytes": 1761,
+   "sha256": "a2cabf13ca6fbea41ddccd7e84604742717aff8180c666b2daa3b86fcae576d8",
+   "gitBlob": "e637705f1e3820f6c48c8b7aa1167d50b09314f1"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-3.bin",
+   "bytes": 70524,
+   "sha256": "3dd70402e20e5513c98c0bee65a29b4bcb862fe7e070db412df58bdd45f1ee26",
+   "gitBlob": "9b6ce718beef35a88070d81f257bd7077c26d8d5"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-3.zlib",
+   "bytes": 1762,
+   "sha256": "504adfedff9b852490939c44821118b4bd2bc32aa489ebb38f877e9548e41f74",
+   "gitBlob": "8ac6a4f6ef32547925277641f998a6283d82ace2"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-4.bin",
+   "bytes": 70524,
+   "sha256": "99a90effd34c7e75a8b81af20888b862868f7945ef728f3074b99627bd51910e",
+   "gitBlob": "960e97e05f5ef627087490b8de7c734c8c7a5019"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-4.zlib",
+   "bytes": 1763,
+   "sha256": "f016853b96cf075d39b939eea393eab33930994453a2178365916e185d64fd83",
+   "gitBlob": "8c8e2ede7d94e9a54c4210c2d0f8bfe2ab6621ef"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-5.bin",
+   "bytes": 70524,
+   "sha256": "f874863f4c407b93ca3194dea67667ea7b0fd46a59c6358f15da43d12861d8c3",
+   "gitBlob": "81ae5f0bd06469be74efe541e1f86bd2a936294a"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-21-5.zlib",
+   "bytes": 1761,
+   "sha256": "e017ad3d48e981165866273bdb092ce8708e3fa459139a70ba95370faf453ba6",
+   "gitBlob": "bc32b903c063056976dc2ba54861dc73c582fcdf"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-22-1.bin",
+   "bytes": 70524,
+   "sha256": "747b08e3d8b1e20aab370cf551d445f9ce2777177f42a1624ba62038ed0d6676",
+   "gitBlob": "f1cb88bc729a976d619f1b5687546391eca1f98a"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-22-1.zlib",
+   "bytes": 1742,
+   "sha256": "9252aaa833896da22e478d8b2810cabf45801baced6c5e2900f3e6da9d0a5b57",
+   "gitBlob": "c9df1c8d0889a10bcfadbb16f7590162cb896b62"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-22-2.bin",
+   "bytes": 70524,
+   "sha256": "ea05407cd0325e82e1e2afe3f258ece8870af27bd542d49aabacaea181df941e",
+   "gitBlob": "647ca0de45fefdfd5d5b53ba617b097e3b211519"
+  },
+  {
+   "path": "backups/bluetooth-backup-2026-11-22-2.zlib",
+   "bytes": 1744,
+   "sha256": "0aeb417e9aac498a85e28c06fc9d21dea4ea45fe1763c5649bbd8a491cfbcf29",
+   "gitBlob": "5a4fa0febb0f64cd567fcc9e4ef9671e97699bb2"
+  },
+  {
+   "path": "capture-2/bluetoothd-hci-latest.pklg",
+   "bytes": 2842869,
+   "sha256": "863aba4f69685120cb9019feae16237b5a9c38a06fae1d3491b5f6d20f551d93",
+   "gitBlob": "727b768c1d61845fbc7d20a7f5f3e1a9d518313a"
+  },
+  {
+   "path": "capture-2/xapp-and-app-att-decoded.txt",
+   "bytes": 14208,
+   "sha256": "0ad485e4f887e981bf700779db2fa7144be4f44425676aa3d7b57329429ba5d7",
+   "gitBlob": "34aa3801ec807c0d69404e6f3fc0ee05fee1fe5d"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-17-1-original.bin",
+   "bytes": 70524,
+   "sha256": "807b9a3793588a233a71e658bf4fdc93a5063e4583734a083ddadc4a5b2d421c",
+   "gitBlob": "6fb656e78c63a78b947789e4daa0a353b08d1af5"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-17-1-original.zlib",
+   "bytes": 1761,
+   "sha256": "b21d52e271db3f718c1b074373d28d377f7652fd215b61b2b0f0ec1a767e2a49",
+   "gitBlob": "09ec896a0bb27de26248d6051ae0c4c8c1b78c14"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-17-1-sent.bin",
+   "bytes": 70524,
+   "sha256": "21a829baa309d87ea2fb72a161935abd5908a167eec6b83e96165648b4eca5a3",
+   "gitBlob": "bb2c4f02be96b222e0935155fd00bb88aa15640a"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-17-1-sent.zlib",
+   "bytes": 1761,
+   "sha256": "c6d15ba07f5077ec79ef1ce93f20912ced1fa34b31593f82b0772b0b89c43dd5",
+   "gitBlob": "7f60f37cfe5567c69a6203e40814e7cb5dbdb004"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-25-1-original.bin",
+   "bytes": 70524,
+   "sha256": "c7d47109c2f1dfb7d6c87cd59ef435e6c5869c03bd01efaffdbb3a9149c41829",
+   "gitBlob": "7a8b46d6f0f8ea3a0cb0480a6b922f8e11cd9ae6"
+  },
+  {
+   "path": "edited-restores/gate5-2026-11-25-1-original.zlib",
+   "bytes": 1762,
+   "sha256": "c904d08e512b7d9edb194f012bcfbd119f955f558616d6e45632a8ab58349bbb",
+   "gitBlob": "86a0e345345093ebef79f92f80a95c79fc2d56d9"
+  },
+  {
+   "path": "edited-restores/gate6-2026-11-21-1-original.bin",
+   "bytes": 70524,
+   "sha256": "c9642b5f3e6892e15260249c86591069f47216579bce9cccc0d064b8ef0057b1",
+   "gitBlob": "b64be55d4868d1b4fa49aee03b031156343508d2"
+  },
+  {
+   "path": "edited-restores/gate6-2026-11-21-1-original.zlib",
+   "bytes": 1764,
+   "sha256": "f0186f073d824b1f720bfc14ed5d004feade497c61b51e7cae1f4f8179b8e413",
+   "gitBlob": "5950ed6ef21a9cdf20f8092dc0a26dbc9f904b17"
+  },
+  {
+   "path": "edited-restores/gate6-2026-11-21-1-sent.bin",
+   "bytes": 70524,
+   "sha256": "33f5082118b891f14c5448cd63da97ad4d48fe23f7a50fbb91c31fd5b2305127",
+   "gitBlob": "7ef54e83dffdab6d991c1de0ae23112aaae90a62"
+  },
+  {
+   "path": "edited-restores/gate6-2026-11-21-1-sent.zlib",
+   "bytes": 1763,
+   "sha256": "8488fa341d672234fd5e02a6397ba30e2b5d95b7d15bd309de2a852c609d287b",
+   "gitBlob": "e3949b4c71c19db9d99cad873df3bb3edf10f239"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-1-original.bin",
+   "bytes": 70524,
+   "sha256": "d43ddeb4e6bb02f7101c343cef276139ce2bb549b272bbcb3d1ace5256e0c9a2",
+   "gitBlob": "cc9166503423e4b08b47c36c211593d239b81001"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-1-original.zlib",
+   "bytes": 1745,
+   "sha256": "cea551bff34a7cc577c2eefb0101981b444ea6734e45307d95270d94b011942d",
+   "gitBlob": "3956720f96faafbac92b8323f6d4dc00db2d55bb"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-1-sent.bin",
+   "bytes": 70524,
+   "sha256": "b5d5798c63e94c44254a2e8f8380b29026090e4573d2cd8d28146e92ea2b154c",
+   "gitBlob": "d229e10ab3adc6fb1d653e4f1054fd74fc293942"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-1-sent.zlib",
+   "bytes": 1742,
+   "sha256": "0dd6c6161a2b5317f12a60f029369bf737ed8c772039a42a059b0b1b96eba0ab",
+   "gitBlob": "cb421b74de4594781efc6dd4366b33be7484de4e"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-2-original.bin",
+   "bytes": 70524,
+   "sha256": "b8eed31cf50a93d3e7031734d688448c8b5da95d87fb9985b212a8bf8f5d2409",
+   "gitBlob": "9550970d3912f6fddb1fdcd045b6abdac852d285"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-2-original.zlib",
+   "bytes": 1745,
+   "sha256": "3ab6619ba2d8d1dcf5a7c577b590e0a8959cf5fba83502976eab1da4bafa2002",
+   "gitBlob": "fef017ad84eaa56b8bb1ce520f054d625bf7750f"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-2-sent.bin",
+   "bytes": 70524,
+   "sha256": "1ecb534cdf2c31a0b43d8563c3939c11c5832a39675d1fc61fd21bb9b7ad6877",
+   "gitBlob": "0475f45f7e17a7c191e04e6f4961b0eb9be04676"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-22-2-sent.zlib",
+   "bytes": 1740,
+   "sha256": "bc9f97bd9fb34b48fb7c71b81c6cd1e35d87d92dc122171d843c64d8f6f0bf47",
+   "gitBlob": "c2d5ec34e071f681e9609c0fd6d9f31237cb77ac"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-1-original.bin",
+   "bytes": 70524,
+   "sha256": "b97c22b4c0b966ef8f8ebc33387f219a8ce2022f545461f79eacfd3ab3ec2ec8",
+   "gitBlob": "88f8938a9eaf83239bc9f423b126b378b905cfed"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-1-original.zlib",
+   "bytes": 1762,
+   "sha256": "392505c14d7b9ba3083ff77418e0e59654e49553d09788bf8b297bcf4d306aa9",
+   "gitBlob": "c36dced6b74c77b0080d3947321ff3d99ccc628d"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-1-sent.bin",
+   "bytes": 70524,
+   "sha256": "7196e19312054e4d1060a69d682391b037c0d7dd91b82f2fc40fe355b001f427",
+   "gitBlob": "ceb078416d63cd053ff86f0618e75cf9446f8aa6"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-1-sent.zlib",
+   "bytes": 1759,
+   "sha256": "b7242790b38de285b5efa4673d00f8cec4fbddd75c4bd3a5f2aca49db39b89c9",
+   "gitBlob": "cd33dd86e30a2b040eaaf6d780a99091388edd69"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-2-original.bin",
+   "bytes": 70524,
+   "sha256": "2e4cb031928d5a9817dcc252027ffd3e4ea9d143890bc695a41b413498f6f3b8",
+   "gitBlob": "d2034b6340c96ba9699a7b83bc1efa1f1698c668"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-2-original.zlib",
+   "bytes": 1757,
+   "sha256": "1580c20c338c4f2c288fccf9cfdf76e42c2f5d0f818f6188da4f946f24de23b1",
+   "gitBlob": "338435c0865ab87c1b19f926067336a9dd0690de"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-2-sent.bin",
+   "bytes": 70524,
+   "sha256": "193c62c49402c122173da7a2c6c66c8e977e00350e1c42d855e33aa99cef1c4d",
+   "gitBlob": "9a2c8635055bb652b7f1e57f9b627db33968e41b"
+  },
+  {
+   "path": "edited-restores/gate7-2026-11-26-2-sent.zlib",
+   "bytes": 1719,
+   "sha256": "550dae78b5f9a7afc044afd3b60395ab455336e256bd11ec5efa91067a194c9e",
+   "gitBlob": "26f66c81dd61a6f4b357b846f016ee46d89a8308"
+  },
+  {
+   "path": "edited-restores/rollback-2026-11-21-1-original.bin",
+   "bytes": 70524,
+   "sha256": "cde6d47c345a7a067ca0fbf11b331766c7975b775da78d6d33b66c829979131d",
+   "gitBlob": "f5e920249c3e3acad20e489f9ab06ff6895b8d30"
+  },
+  {
+   "path": "edited-restores/rollback-2026-11-21-1-original.zlib",
+   "bytes": 1762,
+   "sha256": "aa2f1a6bdff191a06b4715ddda406ce3b2c481ac02e09f24233f55111cdb9aaf",
+   "gitBlob": "ba4d62adad5112b50b0230d5f86388fb76fb4acb"
+  },
+  {
+   "path": "photo-metadata/photo-1-fujifilm-tags.txt",
+   "bytes": 2797,
+   "sha256": "bae453162b9faecc9a3384b8a22bc422cc220dc789e41b90545755f2ff369425",
+   "gitBlob": "0a0854c1aab3ed9e9793fa8f71401b7a4fb4885c"
+  },
+  {
+   "path": "photo-metadata/photo-2-fujifilm-tags.txt",
+   "bytes": 2800,
+   "sha256": "a6d6cf86fa67d882ce0d6f8b6919bce44d2a953908600332b4c6d6caf4dcdeef",
+   "gitBlob": "a1348795f34a842d1087ab0d3974bb22b037b9c4"
+  },
+  {
+   "path": "photo-metadata/photo-3-fujifilm-tags.txt",
+   "bytes": 2900,
+   "sha256": "29cac8f969f80b2f7eb47e6db09b3248b23923afc248275fc54d6ac8d0189a9e",
+   "gitBlob": "2dfd35646fe03cd5b3bdb311110d2e60893aa021"
+  },
+  {
+   "path": "property-reports/property-report-c1-2026-11-26-1.txt",
+   "bytes": 3562,
+   "sha256": "0ca342ebea42e3a4269b401f45b8d130a1522ecf0197d7dd315efc40a027b691",
+   "gitBlob": "b99b1ccdf8639d1ee811d589d3e25a80fa3dade6"
+  },
+  {
+   "path": "property-reports/property-report-c1-2026-11-26-2.txt",
+   "bytes": 3551,
+   "sha256": "39efbd8c82bb447442ffca06d9ae8ecb03f2b57ba8db9cfa30218ea9116bf0ca",
+   "gitBlob": "60bc5a0a2fd86b2bcb44533bef88efd385bf4658"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-17-1.txt",
+   "bytes": 3554,
+   "sha256": "fd085118a4b27bd27768a3deed498306176e7aac7f81eb40dc44bf562d741635",
+   "gitBlob": "3b11a30f07ed9a12176bd9dcf57fbc7dfe07ac48"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-17-2.txt",
+   "bytes": 3554,
+   "sha256": "80c607ef0dfb0cd83692cb9d5c8a689fa9193b1080a96288c4a8e4fdfc538123",
+   "gitBlob": "f87eaa72d439ef88915df4bdc3bca10e2a6eb7cf"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-22-1.txt",
+   "bytes": 3534,
+   "sha256": "47e3f1243e7e2d81df6aab95e45684a5b0680da708d86fed940315bceb727b3d",
+   "gitBlob": "f106aeb61594a16f84f119dc07bcfac4120c2ba3"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-22-2.txt",
+   "bytes": 3546,
+   "sha256": "afe1f9eea69d9cc97724eb453cdfe59b5bd0729151980450ec61e86610c2f98c",
+   "gitBlob": "6d800305878cf4aa0c814dded50404282789b433"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-22-3.txt",
+   "bytes": 3547,
+   "sha256": "b3f1b5de75c62b4a0413516a35fb0e8664bf7cd0052d104918e789ccad09fda6",
+   "gitBlob": "9aefa3f03a2dbc7cac05229c015fa987be266108"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-22-4.txt",
+   "bytes": 3546,
+   "sha256": "646949656150472585cf2ed3362f7f6ddca0a99355cc75186c5bab7c2d8da194",
+   "gitBlob": "268502076ecb06299204079f9eb2fc8fa1471078"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-11-25-1.txt",
+   "bytes": 3553,
+   "sha256": "318bbb0ab3aa5f37e1aaeb87aef5ccb7d46f39dd0366bfdea6f2d67e1dae387e",
+   "gitBlob": "1eb9253997a8a3c1d06b37fb6a7961a82eec2037"
+  },
+  {
+   "path": "property-reports/property-report-c7-2026-12-07-1.txt",
+   "bytes": 3546,
+   "sha256": "3eede55f88a467d98152c759be138dd624b78b4744f56cc1b3ee03069cc8330c",
+   "gitBlob": "b62f75e7e1aa2eaefeb7b0f7f480ce5034725773"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-1.json",
+   "bytes": 364,
+   "sha256": "b044590479bf5f7d50b0f83a28915c0b32066901ef43618b177ab6710fb9e24a",
+   "gitBlob": "f33522a68b916736ee4edd97d6cff816bcca4c20"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-10.json",
+   "bytes": 32709,
+   "sha256": "401a1b860849766c90999e4e4dcce7c896693efc797972d722786f1b932baad1",
+   "gitBlob": "87f7b1b3d9becc68a4257b154e289ccaef38b533"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-11.json",
+   "bytes": 20075,
+   "sha256": "0d7cc336bb2ec9ec71cedec1d08cd3b40a8f9a0755ad9b586685693811e54648",
+   "gitBlob": "0e84c3869c75fd470d1e593ae52fc44f973adfc6"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-12.json",
+   "bytes": 32689,
+   "sha256": "59dc7908ff7ec2f3309d6d8cce3ed6449b985a3cfa870ad6ddebeaa14c3d3a14",
+   "gitBlob": "cc9f8ec0f99418bc1c0f647b5d183003ec629957"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-13.json",
+   "bytes": 12394,
+   "sha256": "1a205325804db0dcfa47e512c35b8bb33748852271ab882621359c53197ef2f9",
+   "gitBlob": "6dd6ceb9fdcac9cebe32fe108e04c8a3e1436531"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-14.json",
+   "bytes": 7476,
+   "sha256": "98f92bce2cd7dbeb40a66b4bc80da7acb80ae1ceca6cdcbc41929108bd9496ac",
+   "gitBlob": "ed4c2b2fb8b6b48850a1b5fb0efec59288c4e9e6"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-15.json",
+   "bytes": 7518,
+   "sha256": "999b1f69a99abcdbcce791ee6e2ecb1af975097aaac82ae3d904f353aef05f75",
+   "gitBlob": "b04c1e06d71120d471b350369bce096d3d0294a9"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-16.json",
+   "bytes": 11812,
+   "sha256": "42c0677f9c81587c229726d0652680c4688a3094689c56100ea7083bbea580f9",
+   "gitBlob": "a625a34ce9be62d402dc526cef9aa3b0701c16a1"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-17.json",
+   "bytes": 7661,
+   "sha256": "9f5b6c76989015f329e46804ae3db47f5acb18cec5c20b099cd964d5c72ea47c",
+   "gitBlob": "49ac49f4f55e5c10b0323a7c330ce6071c5e6a12"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-18.json",
+   "bytes": 7660,
+   "sha256": "aa06516461b0bbefde5ea10ea14ea33144ec90ebbe86fe245621884c42c21efd",
+   "gitBlob": "466747e7adcf0438e942d5857fe9535a1d8fbe81"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-19.json",
+   "bytes": 76300,
+   "sha256": "fd43b3df3f32a800fd0ec66594a1efa6b1cd4ebbae1bd387dc4dea34a0bc52e7",
+   "gitBlob": "7226ad1e32d5a8e20ed49d86db6c3977fa997229"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-2.json",
+   "bytes": 1368,
+   "sha256": "18855bf66e6f7bb8ff1b0f1485d4de044186d83d59e470f231ab80b15f2823e2",
+   "gitBlob": "4cc5cef13aaf369b98e77381dd7042898985ddfd"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-20.json",
+   "bytes": 160439,
+   "sha256": "ed7991d12540b4cac3d2e42be326692f33c78518606e82a2fe310d6d5ae73339",
+   "gitBlob": "c2b9e137bf29019a36e56eb6ee492338a5dc19e0"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-21.json",
+   "bytes": 51771,
+   "sha256": "fe9d36ea117f1b9869bd390fbd0e41859af9b66c9d8eead44534243d1ab05394",
+   "gitBlob": "70dbf439acb248b71d0a7fd28e27124f1898fc95"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-22.json",
+   "bytes": 75641,
+   "sha256": "267e31f7eea0e95206090c62db63f3b54726f4132bc1e201e1f166d61c998c3d",
+   "gitBlob": "f0ba3292a1a054c50621942ae912cc47abfbb29f"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-23.json",
+   "bytes": 64219,
+   "sha256": "5732dd5065659238a0035f508e21bc41ee520cd1bdb709ec95cdde0a0c71b76a",
+   "gitBlob": "d5361f6dd335c9ce3c5b183a56af2bdbc1455b5d"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-24.json",
+   "bytes": 21697,
+   "sha256": "545366be0668f623aad9b7d667ace669fbf4b26d571f80f8f996a8e5fe3efca6",
+   "gitBlob": "b221abc864baf1deb3de409c85b606fab06f9c94"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-25.json",
+   "bytes": 30716,
+   "sha256": "9f666da1fbff3afe5783cd10f57573147b7ef9487159b3e7dcc753b730a0c847",
+   "gitBlob": "5297e7d862e8d6db45ce0f752a6b84b3a1e3198b"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-26.json",
+   "bytes": 66825,
+   "sha256": "9871351f0f0b448d7c09c29f4d9f773bec462e179c0788257b3b479fbee20d58",
+   "gitBlob": "a4e4e0d06988697412df2318c03019f5d9d0f399"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-27.json",
+   "bytes": 67466,
+   "sha256": "e74091935d513b745f55e1e1ca0f9bc172541df46bae2654b8e1713d19546f2c",
+   "gitBlob": "a3a0e72d05423667434272f5d77647710f7992ee"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-28.json",
+   "bytes": 76480,
+   "sha256": "d4a46d3afd7094a417695cdccae2f3260f3182a12151baba97001fb8b8a3667c",
+   "gitBlob": "9bb7b22ad3a8991419b90c4789a05c708b4b8ea9"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-29.json",
+   "bytes": 98458,
+   "sha256": "07f970315d88cfe8b3e635d4ab3fce8407811a9c5221f6380fb8d325053fa4b3",
+   "gitBlob": "f1c9d3baf15290b84b77803b7b752795547ffb15"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-3.json",
+   "bytes": 3604,
+   "sha256": "3c2ace135aecca62366111b424ad95b7d2888edac1e8d4ccc38aff2c3b0199e3",
+   "gitBlob": "b8fc6da2e3eb4c28ef01c561953ee944c4527c6e"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-4.json",
+   "bytes": 692,
+   "sha256": "811d3df47d7473d9cd236f9ca39476090c96df9464a4a8b16abc264d8090e151",
+   "gitBlob": "43989c6a0c7d3a732f300a8a0825d78888148812"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-5.json",
+   "bytes": 1303,
+   "sha256": "80e8c83e79ce4b9e0fefad1c6e2026ea04873d81c779fdc48f98b0ccad1268ff",
+   "gitBlob": "419612e18487ada04163d64ee6c5ff9b11e1a82c"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-6.json",
+   "bytes": 3265,
+   "sha256": "b91326c263eda4d46edbcbb448155da81eaeaa84ea2993dc6732f6d912620894",
+   "gitBlob": "12e7d09b5b1a52080347abd4f242a4487b2de4b6"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-7.json",
+   "bytes": 5192,
+   "sha256": "767b171a5df988fd5df82320fbc501ccc87c306f10369e858ac137e45c8cc01e",
+   "gitBlob": "12c38b074fcc9d49503f1c4b08362d67940d79d9"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-8.json",
+   "bytes": 3055,
+   "sha256": "55fbcdcf5ba6571694a51fdda2d9fe21dfeabd2902e0cfe5ea5ea672e55babd8",
+   "gitBlob": "059a8fa86a63fec19b6c038ab024873d31c0dbaf"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-17-9.json",
+   "bytes": 12796,
+   "sha256": "4e7115794407357f8a8c9cffb5d0ac10d092dc2ca369ddbcb1d6f0755c8a8896",
+   "gitBlob": "b032056659a2991220b3c28b9ffdfc5177234329"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-21-1.json",
+   "bytes": 95513,
+   "sha256": "eb848722ef64d5ed10f2ed07437f7a24c0942f0306a1efbd542774de844566b1",
+   "gitBlob": "7f5b0c17affdc671781f97efdc9f3a2f9211df09"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-21-2.json",
+   "bytes": 29914,
+   "sha256": "c6017abf7b5040b3f9bb2ab641a2fd509088d0f001544d94ed4420785fa720c2",
+   "gitBlob": "abf5ef61eb14f082f025e422c474f87c46c4c2d6"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-21-3.json",
+   "bytes": 111248,
+   "sha256": "d14d9e7d7cb733a62d81074927d2d0dcf065b4f7a9e2dd52a884f53d25e2fa6d",
+   "gitBlob": "0d5947cd0d80e7e73ee9c4004ff612f1a9ea4f68"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-21-4.json",
+   "bytes": 63934,
+   "sha256": "638bb5e5dcb65c7d1812159502495534a9cb25d4a7026e5d8398eafc73ca8c0c",
+   "gitBlob": "cdb4b7cce189c3b24b2d05d247f5212423263cd0"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-22-1.json",
+   "bytes": 124668,
+   "sha256": "c6bb6324f78a93d2e5a1e656b3c5584112ab8f027570809a1beb78c3d4cb4ccb",
+   "gitBlob": "01bcc0c38f274ec611ef6246b564cc7c1d2c99a5"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-22-2.json",
+   "bytes": 108208,
+   "sha256": "f4ccd16064b917587a997339fa7c3b638b64d7c77318d3ad7da7ffa0c992ac0c",
+   "gitBlob": "2618065171997ac442be23c1882bdeeacfa5c9b2"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-25-1.json",
+   "bytes": 102763,
+   "sha256": "0210fe57fac829b8674ca1cdd8190320165f07a33b7cb8b71e84d4fea586dfda",
+   "gitBlob": "d70a59deefd7e8c5ed37e43b9a5028c9067878bb"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-25-2.json",
+   "bytes": 140263,
+   "sha256": "d1474dd9cfa356de6c08b8ee2c417389c315049bb6d4821df8d53351a4e57336",
+   "gitBlob": "db26c422d858e660291e0d6a4961103608738247"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-26-1.json",
+   "bytes": 73516,
+   "sha256": "2b168212e90979cfeade51f7d42e6ec2db887cde7f8e27cddd0c708c4157b4bc",
+   "gitBlob": "d651c53ab0384a29f11095483d86ee4b74448e69"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-26-2.json",
+   "bytes": 52664,
+   "sha256": "9f69cadd9c281600eb4425df28659988c0bdcd203a64fa45f531fa1b9815b262",
+   "gitBlob": "f2c3852b263fc80eb2e2c55e7e1c707685c255de"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-26-3.json",
+   "bytes": 118585,
+   "sha256": "22250137703291bb1c90a6bfa6a1d5fc11822c755f5e03926e2e574f026250f4",
+   "gitBlob": "35d25a0aafd21ff47a6f64bc42f4d03a6d344e2b"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-11-26-4.json",
+   "bytes": 139495,
+   "sha256": "88d59b934f6a4de27cf05665bc600011cec6e1d82eed22af439d4a9f095d492c",
+   "gitBlob": "b9cadc8287a14bc18a4bb48e35caddcc982e3045"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-1.json",
+   "bytes": 157148,
+   "sha256": "426b0f0d26aecd0911490ea036e6cbbab10e32c01a41765018dd5f8967745427",
+   "gitBlob": "df1ac70b101518deefa6799c6018e16d9337958e"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-2.json",
+   "bytes": 250489,
+   "sha256": "e370ef1bf08340228b16357606ce9af865f8735a1b0ac8811843aeb02c234642",
+   "gitBlob": "a50cd9985f3e203bdf3548988aa91e9229ffdcb8"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-3.json",
+   "bytes": 347390,
+   "sha256": "c0898523d577bcd560227102e16b70e2fb02205182eee795acf02aa57e089f5a",
+   "gitBlob": "212f5c3112f04893c7eafdf496359550e33069ce"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-4.json",
+   "bytes": 441857,
+   "sha256": "7820666afe25c323a272e03db0ca8dcbd6a8f96b4d0c9a3398003875012a9db6",
+   "gitBlob": "9f77a3183a0cf3eb22b771a1b816b046c0dc44c3"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-5.json",
+   "bytes": 539880,
+   "sha256": "2118522c7bc4afc858494008861b5491642b9bbde6c20d3664c0a1c8b4b6f069",
+   "gitBlob": "cfe2254867ca69ddd3b95dfffe0172cb68658d58"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-6.json",
+   "bytes": 48305,
+   "sha256": "453967b760db43fc6d88766846da4d24f69a58398419d7f3c21651c106dd32a1",
+   "gitBlob": "48fb95bc9fd5641ba6147f939f2b15f891ca0994"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-07-7.json",
+   "bytes": 65617,
+   "sha256": "479091a3d1098a2003927a1a9d384e57d42fafb6c62530f1eb2070c55197c354",
+   "gitBlob": "d6a2047cc022b8ba2e72856444381b6341d06dfe"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-08-1.json",
+   "bytes": 99324,
+   "sha256": "93c2906b9b32cd36b4ed241b028e85dc4ae367c050fb24bcb987edc2505299cd",
+   "gitBlob": "e0fb93c5689141b252d46c404695a1d1fbc8355f"
+  },
+  {
+   "path": "records/bluetooth-gates-2026-12-08-2.json",
+   "bytes": 202134,
+   "sha256": "2e85a5a900b73e0ae741ba88468e463085e9d63756d136b29874ba2d5aff135a",
+   "gitBlob": "f8837df3ae472692a324d1459d2cc37d2d71d298"
+  },
+  {
+   "path": "xapp-capture/bluetoothd-hci-latest.pklg",
+   "bytes": 1480255,
+   "sha256": "e5eae3a8ec841c478cfb1ab67a34b136527f110759b219e16784da9b7b818076",
+   "gitBlob": "aa1c7601756276ef8dcde64afe580661eaae93ef"
+  },
+  {
+   "path": "xapp-capture/pklg_att.py",
+   "bytes": 11051,
+   "sha256": "4c23a643078c2e3ccf815d5d88a993f3fac699ff9df9999f5528fdc363ff5f11",
+   "gitBlob": "e1ab737750a21602aaa7c3e17bd1db884ce9d17b"
+  },
+  {
+   "path": "xapp-capture/xapp-att-decoded.txt",
+   "bytes": 15626,
+   "sha256": "6234484734b1538c94e48b582c5f326d5fac0ce8966e93cd7040682b688de880",
+   "gitBlob": "c717f54ba1b5f88534b3d1a037b91117dd448136"
+  }
+ ]
+}

@@ -2,6 +2,11 @@
 bankprobe-*.json
 bankprobe-*.txt
 backups/
+# Run output from tools/settings_mapper.py: every settings file in it carries the body's serial number
+settings-mapper-runs/
+# Build output from tools/desktop-mapper
+tools/desktop-mapper/target/
+tools/desktop-mapper/dist/
 # Raw USB captures and photos: a capture can hold GetDeviceInfo, which ends with the serial number, and a conversion capture holds the photo; publish the decoded transcript instead
 *.pcap
 *.pcapng

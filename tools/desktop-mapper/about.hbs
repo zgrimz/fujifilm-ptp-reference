@@ -1,0 +1,12 @@
+Every crate below is published unmodified at the version listed; its source is at https://crates.io/crates/<name>/<version>.
+
+{{#each licenses}}================================================================================
+{{name}}
+
+Used by:
+{{#each used_by}}  {{crate.name}} {{crate.version}}
+{{/each}}
+
+{{{text}}}
+
+{{/each}}

@@ -22,7 +22,8 @@ Commands
   info                         GetDeviceInfo summary and the bank count
   dump                         read every bank (name and 23 settings; live 0xD1A5 is separate); --out writes JSON
   backup   --bank N            save one bank to backups/
-  restore  FILE --bank N       put a saved bank back: name first, conditional writes, grain 1
+  restore  FILE --bank N       put a saved bank back: name first, conditional writes, grain 1; a property
+                               the snapshot records as refused 0x200A (the body lacks it) is skipped
   sweep    --bank N            read the bank, wait while you change ONE menu item, read again, diff
   probe    --bank N P=V ...    write properties (hex code=value, e.g. D193=0 D193=-10), read back
   test     NAME ... --bank N   run the named checks (list with --list-tests)
@@ -80,6 +81,7 @@ RC = {
 
 BANK_SELECT = 0xD18C
 BANK_NAME = 0xD18D
+NOT_SUPPORTED = 0x200A  # DeviceProp Not Supported: the body lacks the property
 BANK_FIRST = 0xD18E
 BANK_LAST = 0xD1A4
 LIVE_IMAGE_SIZE = 0xD1A5
@@ -617,6 +619,8 @@ def bank_to_json(cam, bank):
 def json_to_bank(d):
     if not isinstance(d, dict) or not isinstance(d.get("props"), dict):
         raise PTPError("bank snapshot must be an object with a property object")
+    if not isinstance(d.get("refused", {}), dict):
+        raise PTPError("a snapshot's refused entries must be an object")
     if d.get("schema_version") != 2 or d.get("namespace") != "bank":
         raise PTPError("only version-2 bank snapshots are restorable; legacy/live-containing snapshots need explicit migration")
     if set(d["props"]) != {"0x%04X" % c for c in BANK_PROPS}:
@@ -626,15 +630,27 @@ def json_to_bank(d):
         raise PTPError("snapshot values must be raw four-digit hex u16 strings")
     try:
         props = {int(c, 16): (None if v is None else int(v, 16)) for c, v in d["props"].items()}
-        bank = {"bank": d["bank"], "name": d["name"], "name_raw": d.get("name_raw"), "props": props, "refused": {}}
-    except (KeyError, TypeError, ValueError) as e:
+        refused = {int(c, 16): int(rc, 16) for c, rc in d.get("refused", {}).items()}
+        bank = {"bank": d["bank"], "name": d["name"], "name_raw": d.get("name_raw"), "props": props,
+                "refused": refused}
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
         raise PTPError("malformed bank snapshot") from e
-    validate_snapshot(bank)
+    validate_snapshot(bank, absent_ok=True)
     return bank
 
 
-def validate_snapshot(bank):
-    """Conservative preflight: every bank field is required because restore dependencies interact."""
+def absent_props(bank):
+    """The bank properties the body lacks: null in the snapshot, refused DeviceProp Not Supported when it was taken,
+    as an X100V refuses 0xD18E, 0xD18F, 0xD1A3 and 0xD1A4. A restore has nothing to write for them."""
+    refused = bank.get("refused") or {}
+    return {c for c in BANK_PROPS if bank.get("props", {}).get(c) is None and refused.get(c) == NOT_SUPPORTED}
+
+
+def validate_snapshot(bank, absent_ok=False):
+    """Conservative preflight: every bank field is required because restore dependencies interact.
+
+    With absent_ok, which only restores pass, a property the body lacks may be null when the snapshot records it
+    refused 0x200A, and the snapshot may record no other refusal. A write trial still needs every original."""
     if type(bank.get("bank")) is not int or not 1 <= bank["bank"] <= 255:
         raise PTPError("invalid bank number")
     if not isinstance(bank.get("name"), str):
@@ -654,10 +670,15 @@ def validate_snapshot(bank):
     props = bank.get("props", {})
     if set(props) != set(BANK_PROPS):
         raise PTPError("snapshot must contain exactly the 23 bank properties; live values are separate")
-    missing = [c for c in BANK_PROPS if type(props[c]) is not int or not 0 <= props[c] <= 0xFFFF]
+    absent = absent_props(bank) if absent_ok else set()
+    missing = [c for c in BANK_PROPS if c not in absent and (type(props[c]) is not int or not 0 <= props[c] <= 0xFFFF)]
     if missing:
         raise PTPError("required originals unavailable/invalid (%s); occupancy is unknown; no content writes" %
                        ", ".join("0x%04X" % c for c in missing))
+    stray = sorted(c for c in (bank.get("refused") or {}) if c not in absent)
+    if absent_ok and stray:
+        raise PTPError("refused entries for properties that hold a value or aren't bank properties (%s); "
+                       "no content writes" % ", ".join("0x%04X" % c for c in stray))
 
 
 def save_backup(cam, bank):
@@ -733,23 +754,26 @@ def restore_bank(cam, saved, select=True):
     The select parameter is retained for callers but cannot bypass target verification.
     A matched final read is byte agreement, not proof of power-cycle persistence.
     """
-    validate_snapshot(saved)
+    validate_snapshot(saved, absent_ok=True)
     k = saved["bank"]
+    absent = absent_props(saved)
     print("  restoring bank C%d (%r)" % (k, saved["name"]))
+    if absent:
+        print("    skipped as absent (the snapshot records 0x200A): %s" % ", ".join("0x%04X" % c for c in sorted(absent)))
     rc, _ = cam.select_bank(k)
     if rc != 0x2001:
         raise PTPError("restore target selection refused: %s" % rc_name(rc))
     current = cam.read_bank(k)
     rows = []
     # Avoid rewriting unchanged grain Off values (6/7 carry remembered size).
-    changed = {c for c in BANK_PROPS if current["props"].get(c) != saved["props"][c]}
+    changed = {c for c in BANK_PROPS if c not in absent and current["props"].get(c) != saved["props"][c]}
     name_changed = current["name"] != saved["name"] or (saved.get("name_raw") is not None and current.get("name_raw") != saved["name_raw"])
     if changed or name_changed:
         rc = restore_name(cam, saved)
         rows.append({"code": BANK_NAME, "rc": rc})
         # DR/tone writes need the CURRENT priority off, even when the saved priority is on.
         needs_dr = bool(changed & {0xD190, 0xD191, 0xD19D, 0xD19E})
-        if needs_dr and current["props"].get(0xD191) != 0:
+        if needs_dr and 0xD191 not in absent and current["props"].get(0xD191) != 0:
             row = cam.write_verify(0xD191, 0)
             rows.append(row)
             if not row["ok"]:
@@ -769,6 +793,14 @@ def restore_bank(cam, saved, select=True):
     final = cam.read_bank(k)
     checks = []
     for code in [BANK_NAME] + BANK_PROPS:
+        if code in absent:
+            # Still refused 0x200A, as the snapshot recorded; anything else is a mismatch.
+            status = "absent" if final["refused"].get(code) == NOT_SUPPORTED else "mismatched"
+            if final["props"].get(code) is not None:
+                print("    ! 0x%04X now answers %s, but the snapshot records the body lacking it: the snapshot may be "
+                      "from another body or firmware" % (code, show(code, final["props"][code])))
+            checks.append({"code": code, "original": None, "read": final["props"].get(code), "status": status})
+            continue
         original = saved["name"] if code == BANK_NAME else saved["props"][code]
         actual = final["name"] if code == BANK_NAME else final["props"].get(code)
         status = ("unavailable" if actual is None else "exact" if actual == original else
@@ -776,13 +808,16 @@ def restore_bank(cam, saved, select=True):
         if code == BANK_NAME and status == "exact" and saved.get("name_raw") is not None and final.get("name_raw") != saved["name_raw"]:
             status = "semantic-only"
         checks.append({"code": code, "original": original, "read": actual, "status": status})
-    exact = all(c["status"] == "exact" for c in checks)
+    exact = all(c["status"] in ("exact", "absent") for c in checks)
     result = {"bank": k, "exact": exact, "checks": checks, "writes": rows,
               "persistence": "not tested"}
     cam.log.append({"event": "bank restore verification", **result})
+    matched = ("all 24 name/settings fields exactly match the snapshot" if not absent else
+               "the name and the %d settings the body has exactly match the snapshot; %s still absent" %
+               (len(BANK_PROPS) - len(absent), ", ".join("0x%04X" % c for c in sorted(absent))))
     print("  restore: %s; power-cycle persistence not tested" %
-          ("all 24 name/settings fields exactly match the snapshot" if exact else
-           "; ".join("0x%04X %s" % (c["code"], c["status"]) for c in checks if c["status"] != "exact")))
+          (matched if exact else
+           "; ".join("0x%04X %s" % (c["code"], c["status"]) for c in checks if c["status"] not in ("exact", "absent"))))
     return result
 
 
@@ -812,11 +847,14 @@ def preserve_selector(cam):
 class BankExperiment:
     """Immutable bank originals plus an optional explicitly scoped live original.
 
-    Menu-only state is outside this snapshot. Refused/unknown originals fail closed.
-    Finally cleanup is best effort; unknown delivery blocks all subsequent writes.
+    Menu-only state is outside this snapshot. Refused/unknown originals fail closed, except that with absent_ok
+    a property the body lacks (refused 0x200A) is recorded as absent and left out of the restore: a restore and a
+    map take that, a write trial doesn't. Finally cleanup is best effort; unknown delivery blocks all subsequent
+    writes.
     """
-    def __init__(self, cam, banks, live=False, keep_on_success=False):
+    def __init__(self, cam, banks, live=False, keep_on_success=False, absent_ok=False):
         self.cam = cam
+        self.absent_ok = absent_ok
         self.bank_numbers = list(dict.fromkeys(banks))
         self.capture_live = live
         self.keep_on_success = keep_on_success
@@ -835,7 +873,7 @@ class BankExperiment:
         # Complete all reads and validation before enabling content writes.
         for k in self.bank_numbers:
             bank = cam.read_bank(k)
-            validate_snapshot(bank)
+            validate_snapshot(bank, absent_ok=self.absent_ok)
             self.banks[k] = copy.deepcopy(bank)
         if self.capture_live:
             self.live = copy.deepcopy(cam.read_live())
@@ -2193,7 +2231,7 @@ def cmd_restore(cam, args):
            (("model", "model"), ("firmware", "device_version"))):
         raise PTPError("snapshot model/firmware differs; restore refused (matching metadata alone does not prove physical identity)")
     with preserve_selector(cam):
-        with BankExperiment(cam, [k], keep_on_success=True):
+        with BankExperiment(cam, [k], keep_on_success=True, absent_ok=True):
             result = restore_bank(cam, saved)
             if not result["exact"]:
                 raise PTPError("requested restore was not exact; rolling back to the pre-operation snapshot")

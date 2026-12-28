@@ -1,0 +1,17 @@
+{
+ "offset": "0x108",
+ "constantPublished": false,
+ "distinctWholeFileConstantsPerRun": {
+  "survey-X-T50-1.32-20261116-1": 1,
+  "survey-X-T50-1.32-20261116-2": 1,
+  "map-X-T50-1.32-20261116-3": 1,
+  "map-X-T50-1.32-20261116-4": 1,
+  "map-X-T50-1.32-20261116-5": 1
+ },
+ "distinctWholeFileConstantsAllRuns": 4,
+ "uncoveredSpansTested": [
+  "0xF6BC-0xF6D5",
+  "0xF71E-0xF729"
+ ],
+ "distinctWholeFileConstantsAllRunsOutsideUncoveredSpans": 1
+}

@@ -1,0 +1,1512 @@
+{
+  "by_hand" : {
+    "iso" : {
+      "not_offered" : [
+        "L 125"
+      ],
+      "offset" : "0x2E0",
+      "relative_to_name" : "+0x20",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "L 64",
+          "stored" : "01"
+        },
+        {
+          "label" : "L 80",
+          "stored" : "02"
+        },
+        {
+          "label" : "L 100",
+          "stored" : "03"
+        },
+        {
+          "label" : "125",
+          "stored" : "04"
+        },
+        {
+          "label" : "160",
+          "stored" : "05"
+        },
+        {
+          "label" : "200",
+          "stored" : "06"
+        }
+      ],
+      "width" : 1
+    }
+  },
+  "camera" : {
+    "firmware" : "1.00",
+    "model" : "DEMO"
+  },
+  "changes_with_any_setting" : [
+
+  ],
+  "checksum" : {
+    "fit" : "learned volatile bytes excluded",
+    "full_sum_constant" : {
+      "exclusions_tested" : {
+        "field_and_volatile" : true,
+        "field_only" : true
+      },
+      "note" : "the constant's value is left out of the profile"
+    },
+    "high_u16_changed" : false,
+    "offset" : "0x108",
+    "offsets" : [
+      "0x108"
+    ],
+    "rule" : "low u16 changes by the sum of (new - old) over every other changed byte, mod 65536",
+    "status" : "found",
+    "transitions_fitted" : 220,
+    "transitions_with_changes" : 220,
+    "width_fitted" : [
+      2,
+      4
+    ]
+  },
+  "fields" : {
+    "clarity" : {
+      "code" : "0xD1A2",
+      "offset" : "0x2A8",
+      "relative_to_name" : "-0x18",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "ceff",
+          "value" : -5,
+          "wire" : "0xFFCE"
+        },
+        {
+          "stored" : "d8ff",
+          "value" : -4,
+          "wire" : "0xFFD8"
+        },
+        {
+          "stored" : "e2ff",
+          "value" : -3,
+          "wire" : "0xFFE2"
+        },
+        {
+          "stored" : "ecff",
+          "value" : -2,
+          "wire" : "0xFFEC"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "1400",
+          "value" : 2,
+          "wire" : "0x14"
+        },
+        {
+          "stored" : "1e00",
+          "value" : 3,
+          "wire" : "0x1E"
+        },
+        {
+          "stored" : "2800",
+          "value" : 4,
+          "wire" : "0x28"
+        },
+        {
+          "stored" : "3200",
+          "value" : 5,
+          "wire" : "0x32"
+        }
+      ],
+      "width" : 2
+    },
+    "color" : {
+      "code" : "0xD19F",
+      "offset" : "0x2A2",
+      "preconditions" : {
+        "0xD192" : "0x1"
+      },
+      "relative_to_name" : "-0x1E",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "d8ff",
+          "value" : -4,
+          "wire" : "0xFFD8"
+        },
+        {
+          "stored" : "e2ff",
+          "value" : -3,
+          "wire" : "0xFFE2"
+        },
+        {
+          "stored" : "ecff",
+          "value" : -2,
+          "wire" : "0xFFEC"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "1400",
+          "value" : 2,
+          "wire" : "0x14"
+        },
+        {
+          "stored" : "1e00",
+          "value" : 3,
+          "wire" : "0x1E"
+        },
+        {
+          "stored" : "2800",
+          "value" : 4,
+          "wire" : "0x28"
+        }
+      ],
+      "width" : 2
+    },
+    "color_chrome" : {
+      "code" : "0xD196",
+      "offset" : "0x290",
+      "relative_to_name" : "-0x30",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "Off",
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "label" : "Weak",
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "Strong",
+          "stored" : "03",
+          "wire" : "0x3"
+        }
+      ],
+      "width" : 1
+    },
+    "color_chrome_fx_blue" : {
+      "code" : "0xD197",
+      "offset" : "0x292",
+      "relative_to_name" : "-0x2E",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "Off",
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "label" : "Weak",
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "Strong",
+          "stored" : "03",
+          "wire" : "0x3"
+        }
+      ],
+      "width" : 1
+    },
+    "color_space" : {
+      "code" : "0xD1A4",
+      "offset" : "0x2AC",
+      "relative_to_name" : "-0x14",
+      "status" : "mapped",
+      "values" : [
+        {
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "02",
+          "wire" : "0x2"
+        }
+      ],
+      "width" : 1
+    },
+    "d_range_priority" : {
+      "code" : "0xD191",
+      "offset" : "0x286",
+      "relative_to_name" : "-0x3A",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "Off",
+          "stored" : "0000",
+          "wire" : "0x0"
+        },
+        {
+          "label" : "Weak",
+          "stored" : "0100",
+          "wire" : "0x1"
+        },
+        {
+          "label" : "Strong",
+          "stored" : "0200",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "Auto",
+          "stored" : "0080",
+          "wire" : "0x8000"
+        }
+      ],
+      "width" : 2
+    },
+    "dynamic_range" : {
+      "code" : "0xD190",
+      "offset" : "0x284",
+      "preconditions" : {
+        "0xD191" : "0x0"
+      },
+      "relative_to_name" : "-0x3C",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "DR100",
+          "stored" : "6400",
+          "wire" : "0x64"
+        },
+        {
+          "label" : "DR200",
+          "stored" : "c800",
+          "wire" : "0xC8"
+        },
+        {
+          "label" : "DR400",
+          "stored" : "9001",
+          "wire" : "0x190"
+        },
+        {
+          "label" : "DR Auto",
+          "stored" : "ffff",
+          "wire" : "0xFFFF"
+        }
+      ],
+      "width" : 2
+    },
+    "film_simulation" : {
+      "code" : "0xD192",
+      "offset" : "0x288",
+      "relative_to_name" : "-0x38",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "PROVIA / Standard",
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "label" : "Velvia / Vivid",
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "ASTIA / Soft",
+          "stored" : "03",
+          "wire" : "0x3"
+        },
+        {
+          "label" : "PRO Neg. Hi",
+          "stored" : "04",
+          "wire" : "0x4"
+        },
+        {
+          "label" : "PRO Neg. Std",
+          "stored" : "05",
+          "wire" : "0x5"
+        },
+        {
+          "label" : "Monochrome",
+          "stored" : "06",
+          "wire" : "0x6"
+        },
+        {
+          "label" : "Monochrome + Ye Filter",
+          "stored" : "07",
+          "wire" : "0x7"
+        },
+        {
+          "label" : "Monochrome + R Filter",
+          "stored" : "08",
+          "wire" : "0x8"
+        },
+        {
+          "label" : "Monochrome + G Filter",
+          "stored" : "09",
+          "wire" : "0x9"
+        },
+        {
+          "label" : "Sepia",
+          "stored" : "0a",
+          "wire" : "0xA"
+        },
+        {
+          "label" : "Classic Chrome",
+          "stored" : "0b",
+          "wire" : "0xB"
+        },
+        {
+          "label" : "ACROS",
+          "stored" : "0c",
+          "wire" : "0xC"
+        },
+        {
+          "label" : "ACROS + Ye Filter",
+          "stored" : "0d",
+          "wire" : "0xD"
+        },
+        {
+          "label" : "ACROS + R Filter",
+          "stored" : "0e",
+          "wire" : "0xE"
+        },
+        {
+          "label" : "ACROS + G Filter",
+          "stored" : "0f",
+          "wire" : "0xF"
+        },
+        {
+          "label" : "ETERNA / Cinema",
+          "stored" : "10",
+          "wire" : "0x10"
+        },
+        {
+          "label" : "Classic Neg.",
+          "stored" : "11",
+          "wire" : "0x11"
+        },
+        {
+          "label" : "ETERNA Bleach Bypass",
+          "stored" : "12",
+          "wire" : "0x12"
+        },
+        {
+          "label" : "Nostalgic Neg.",
+          "stored" : "13",
+          "wire" : "0x13"
+        },
+        {
+          "label" : "REALA ACE",
+          "stored" : "14",
+          "wire" : "0x14"
+        }
+      ],
+      "width" : 1
+    },
+    "grain" : {
+      "code" : "0xD195",
+      "not_matched_on_read_back" : [
+        {
+          "outcome" : "semantic-only",
+          "read" : "0x7",
+          "wire" : "0x1"
+        }
+      ],
+      "offset" : "0x28E",
+      "relative_to_name" : "-0x32",
+      "status" : "mapped",
+      "values" : [
+        {
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "stored" : "03",
+          "wire" : "0x3"
+        },
+        {
+          "stored" : "04",
+          "wire" : "0x4"
+        },
+        {
+          "stored" : "05",
+          "wire" : "0x5"
+        },
+        {
+          "read_back" : "0x7",
+          "stored" : "07",
+          "wire" : "0x1"
+        }
+      ],
+      "width" : 1
+    },
+    "high_iso_nr" : {
+      "code" : "0xD1A1",
+      "offset" : "0x2A7",
+      "relative_to_name" : "-0x19",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "80",
+          "value" : -4,
+          "wire" : "0x8000"
+        },
+        {
+          "stored" : "70",
+          "value" : -3,
+          "wire" : "0x7000"
+        },
+        {
+          "stored" : "40",
+          "value" : -2,
+          "wire" : "0x4000"
+        },
+        {
+          "stored" : "30",
+          "value" : -1,
+          "wire" : "0x3000"
+        },
+        {
+          "stored" : "20",
+          "value" : 0,
+          "wire" : "0x2000"
+        },
+        {
+          "stored" : "10",
+          "value" : 1,
+          "wire" : "0x1000"
+        },
+        {
+          "stored" : "00",
+          "value" : 2,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "60",
+          "value" : 3,
+          "wire" : "0x6000"
+        },
+        {
+          "stored" : "50",
+          "value" : 4,
+          "wire" : "0x5000"
+        }
+      ],
+      "width" : 1
+    },
+    "highlight" : {
+      "code" : "0xD19D",
+      "offset" : "0x29E",
+      "preconditions" : {
+        "0xD191" : "0x0"
+      },
+      "relative_to_name" : "-0x22",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "ecff",
+          "value" : -2,
+          "wire" : "0xFFEC"
+        },
+        {
+          "stored" : "f1ff",
+          "value" : -1.5,
+          "wire" : "0xFFF1"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "fbff",
+          "value" : -0.5,
+          "wire" : "0xFFFB"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0500",
+          "value" : 0.5,
+          "wire" : "0x5"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "0f00",
+          "value" : 1.5,
+          "wire" : "0xF"
+        },
+        {
+          "stored" : "1400",
+          "value" : 2,
+          "wire" : "0x14"
+        },
+        {
+          "stored" : "1900",
+          "value" : 2.5,
+          "wire" : "0x19"
+        },
+        {
+          "stored" : "1e00",
+          "value" : 3,
+          "wire" : "0x1E"
+        },
+        {
+          "stored" : "2300",
+          "value" : 3.5,
+          "wire" : "0x23"
+        },
+        {
+          "stored" : "2800",
+          "value" : 4,
+          "wire" : "0x28"
+        }
+      ],
+      "width" : 2
+    },
+    "image_quality" : {
+      "code" : "0xD18F",
+      "offset" : "0x282",
+      "relative_to_name" : "-0x3E",
+      "status" : "mapped",
+      "values" : [
+        {
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "stored" : "03",
+          "wire" : "0x3"
+        },
+        {
+          "stored" : "04",
+          "wire" : "0x4"
+        },
+        {
+          "stored" : "05",
+          "wire" : "0x5"
+        }
+      ],
+      "width" : 1
+    },
+    "image_size" : {
+      "code" : "0xD18E",
+      "offset" : "0x280",
+      "relative_to_name" : "-0x40",
+      "status" : "mapped",
+      "values" : [
+        {
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "04",
+          "wire" : "0x4"
+        },
+        {
+          "stored" : "07",
+          "wire" : "0x7"
+        },
+        {
+          "stored" : "08",
+          "wire" : "0x8"
+        },
+        {
+          "stored" : "09",
+          "wire" : "0x9"
+        }
+      ],
+      "width" : 1
+    },
+    "kelvin" : {
+      "code" : "0xD19C",
+      "offset" : "0x29C",
+      "preconditions" : {
+        "0xD199" : "0x8007"
+      },
+      "relative_to_name" : "-0x24",
+      "status" : "mapped",
+      "transform" : "raw = 1 * value +0",
+      "values" : [
+        {
+          "stored" : "c409",
+          "value" : 2500,
+          "wire" : "0x9C4"
+        },
+        {
+          "stored" : "b80b",
+          "value" : 3000,
+          "wire" : "0xBB8"
+        },
+        {
+          "stored" : "b414",
+          "value" : 5300,
+          "wire" : "0x14B4"
+        },
+        {
+          "stored" : "6419",
+          "value" : 6500,
+          "wire" : "0x1964"
+        },
+        {
+          "stored" : "1027",
+          "value" : 10000,
+          "wire" : "0x2710"
+        }
+      ],
+      "width" : 2
+    },
+    "lens_modulation_optimizer" : {
+      "code" : "0xD1A3",
+      "offset" : "0x2AA",
+      "relative_to_name" : "-0x16",
+      "status" : "mapped",
+      "values" : [
+        {
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "02",
+          "wire" : "0x2"
+        }
+      ],
+      "width" : 1
+    },
+    "mono_mg" : {
+      "code" : "0xD194",
+      "offset" : "0x28C",
+      "preconditions" : {
+        "0xD192" : "0xC"
+      },
+      "relative_to_name" : "-0x34",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "4cff",
+          "value" : -18,
+          "wire" : "0xFF4C"
+        },
+        {
+          "stored" : "9cff",
+          "value" : -10,
+          "wire" : "0xFF9C"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "6400",
+          "value" : 10,
+          "wire" : "0x64"
+        },
+        {
+          "stored" : "b400",
+          "value" : 18,
+          "wire" : "0xB4"
+        }
+      ],
+      "width" : 2
+    },
+    "mono_wc" : {
+      "code" : "0xD193",
+      "offset" : "0x28A",
+      "preconditions" : {
+        "0xD192" : "0xC"
+      },
+      "relative_to_name" : "-0x36",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "4cff",
+          "value" : -18,
+          "wire" : "0xFF4C"
+        },
+        {
+          "stored" : "9cff",
+          "value" : -10,
+          "wire" : "0xFF9C"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "6400",
+          "value" : 10,
+          "wire" : "0x64"
+        },
+        {
+          "stored" : "b400",
+          "value" : 18,
+          "wire" : "0xB4"
+        }
+      ],
+      "width" : 2
+    },
+    "shadow" : {
+      "code" : "0xD19E",
+      "offset" : "0x2A0",
+      "preconditions" : {
+        "0xD191" : "0x0"
+      },
+      "relative_to_name" : "-0x20",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "ecff",
+          "value" : -2,
+          "wire" : "0xFFEC"
+        },
+        {
+          "stored" : "f1ff",
+          "value" : -1.5,
+          "wire" : "0xFFF1"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "fbff",
+          "value" : -0.5,
+          "wire" : "0xFFFB"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0500",
+          "value" : 0.5,
+          "wire" : "0x5"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "0f00",
+          "value" : 1.5,
+          "wire" : "0xF"
+        },
+        {
+          "stored" : "1400",
+          "value" : 2,
+          "wire" : "0x14"
+        },
+        {
+          "stored" : "1900",
+          "value" : 2.5,
+          "wire" : "0x19"
+        },
+        {
+          "stored" : "1e00",
+          "value" : 3,
+          "wire" : "0x1E"
+        },
+        {
+          "stored" : "2300",
+          "value" : 3.5,
+          "wire" : "0x23"
+        },
+        {
+          "stored" : "2800",
+          "value" : 4,
+          "wire" : "0x28"
+        }
+      ],
+      "width" : 2
+    },
+    "sharpness" : {
+      "code" : "0xD1A0",
+      "offset" : "0x2A4",
+      "relative_to_name" : "-0x1C",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "d8ff",
+          "value" : -4,
+          "wire" : "0xFFD8"
+        },
+        {
+          "stored" : "e2ff",
+          "value" : -3,
+          "wire" : "0xFFE2"
+        },
+        {
+          "stored" : "ecff",
+          "value" : -2,
+          "wire" : "0xFFEC"
+        },
+        {
+          "stored" : "f6ff",
+          "value" : -1,
+          "wire" : "0xFFF6"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0a00",
+          "value" : 1,
+          "wire" : "0xA"
+        },
+        {
+          "stored" : "1400",
+          "value" : 2,
+          "wire" : "0x14"
+        },
+        {
+          "stored" : "1e00",
+          "value" : 3,
+          "wire" : "0x1E"
+        },
+        {
+          "stored" : "2800",
+          "value" : 4,
+          "wire" : "0x28"
+        }
+      ],
+      "width" : 2
+    },
+    "smooth_skin" : {
+      "code" : "0xD198",
+      "offset" : "0x294",
+      "relative_to_name" : "-0x2C",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "Off",
+          "stored" : "01",
+          "wire" : "0x1"
+        },
+        {
+          "label" : "Weak",
+          "stored" : "02",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "Strong",
+          "stored" : "03",
+          "wire" : "0x3"
+        }
+      ],
+      "width" : 1
+    },
+    "wb_shift_blue" : {
+      "code" : "0xD19B",
+      "offset" : "0x29A",
+      "preconditions" : {
+        "0xD199" : "0x2"
+      },
+      "relative_to_name" : "-0x26",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "f7ff",
+          "value" : -9,
+          "wire" : "0xFFF7"
+        },
+        {
+          "stored" : "f8ff",
+          "value" : -8,
+          "wire" : "0xFFF8"
+        },
+        {
+          "stored" : "f9ff",
+          "value" : -7,
+          "wire" : "0xFFF9"
+        },
+        {
+          "stored" : "faff",
+          "value" : -6,
+          "wire" : "0xFFFA"
+        },
+        {
+          "stored" : "fbff",
+          "value" : -5,
+          "wire" : "0xFFFB"
+        },
+        {
+          "stored" : "fcff",
+          "value" : -4,
+          "wire" : "0xFFFC"
+        },
+        {
+          "stored" : "fdff",
+          "value" : -3,
+          "wire" : "0xFFFD"
+        },
+        {
+          "stored" : "feff",
+          "value" : -2,
+          "wire" : "0xFFFE"
+        },
+        {
+          "stored" : "ffff",
+          "value" : -1,
+          "wire" : "0xFFFF"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0100",
+          "value" : 1,
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "0200",
+          "value" : 2,
+          "wire" : "0x2"
+        },
+        {
+          "stored" : "0300",
+          "value" : 3,
+          "wire" : "0x3"
+        },
+        {
+          "stored" : "0400",
+          "value" : 4,
+          "wire" : "0x4"
+        },
+        {
+          "stored" : "0500",
+          "value" : 5,
+          "wire" : "0x5"
+        },
+        {
+          "stored" : "0600",
+          "value" : 6,
+          "wire" : "0x6"
+        },
+        {
+          "stored" : "0700",
+          "value" : 7,
+          "wire" : "0x7"
+        },
+        {
+          "stored" : "0800",
+          "value" : 8,
+          "wire" : "0x8"
+        },
+        {
+          "stored" : "0900",
+          "value" : 9,
+          "wire" : "0x9"
+        }
+      ],
+      "width" : 2
+    },
+    "wb_shift_red" : {
+      "code" : "0xD19A",
+      "offset" : "0x298",
+      "preconditions" : {
+        "0xD199" : "0x2"
+      },
+      "relative_to_name" : "-0x28",
+      "status" : "mapped",
+      "transform" : "no single linear rule; see values",
+      "values" : [
+        {
+          "stored" : "f7ff",
+          "value" : -9,
+          "wire" : "0xFFF7"
+        },
+        {
+          "stored" : "f8ff",
+          "value" : -8,
+          "wire" : "0xFFF8"
+        },
+        {
+          "stored" : "f9ff",
+          "value" : -7,
+          "wire" : "0xFFF9"
+        },
+        {
+          "stored" : "faff",
+          "value" : -6,
+          "wire" : "0xFFFA"
+        },
+        {
+          "stored" : "fbff",
+          "value" : -5,
+          "wire" : "0xFFFB"
+        },
+        {
+          "stored" : "fcff",
+          "value" : -4,
+          "wire" : "0xFFFC"
+        },
+        {
+          "stored" : "fdff",
+          "value" : -3,
+          "wire" : "0xFFFD"
+        },
+        {
+          "stored" : "feff",
+          "value" : -2,
+          "wire" : "0xFFFE"
+        },
+        {
+          "stored" : "ffff",
+          "value" : -1,
+          "wire" : "0xFFFF"
+        },
+        {
+          "stored" : "0000",
+          "value" : 0,
+          "wire" : "0x0"
+        },
+        {
+          "stored" : "0100",
+          "value" : 1,
+          "wire" : "0x1"
+        },
+        {
+          "stored" : "0200",
+          "value" : 2,
+          "wire" : "0x2"
+        },
+        {
+          "stored" : "0300",
+          "value" : 3,
+          "wire" : "0x3"
+        },
+        {
+          "stored" : "0400",
+          "value" : 4,
+          "wire" : "0x4"
+        },
+        {
+          "stored" : "0500",
+          "value" : 5,
+          "wire" : "0x5"
+        },
+        {
+          "stored" : "0600",
+          "value" : 6,
+          "wire" : "0x6"
+        },
+        {
+          "stored" : "0700",
+          "value" : 7,
+          "wire" : "0x7"
+        },
+        {
+          "stored" : "0800",
+          "value" : 8,
+          "wire" : "0x8"
+        },
+        {
+          "stored" : "0900",
+          "value" : 9,
+          "wire" : "0x9"
+        }
+      ],
+      "width" : 2
+    },
+    "white_balance" : {
+      "code" : "0xD199",
+      "offset" : "0x296",
+      "relative_to_name" : "-0x2A",
+      "status" : "mapped",
+      "values" : [
+        {
+          "label" : "Auto",
+          "stored" : "0200",
+          "wire" : "0x2"
+        },
+        {
+          "label" : "Daylight",
+          "stored" : "0400",
+          "wire" : "0x4"
+        },
+        {
+          "label" : "Incandescent",
+          "stored" : "0600",
+          "wire" : "0x6"
+        },
+        {
+          "label" : "Underwater",
+          "stored" : "0800",
+          "wire" : "0x8"
+        },
+        {
+          "label" : "Fluorescent 1",
+          "stored" : "0180",
+          "wire" : "0x8001"
+        },
+        {
+          "label" : "Fluorescent 2",
+          "stored" : "0280",
+          "wire" : "0x8002"
+        },
+        {
+          "label" : "Fluorescent 3",
+          "stored" : "0380",
+          "wire" : "0x8003"
+        },
+        {
+          "label" : "Shade",
+          "stored" : "0680",
+          "wire" : "0x8006"
+        },
+        {
+          "label" : "Color Temperature (K)",
+          "stored" : "0780",
+          "wire" : "0x8007"
+        },
+        {
+          "label" : "Custom 1",
+          "stored" : "0880",
+          "wire" : "0x8008"
+        },
+        {
+          "label" : "Custom 2",
+          "stored" : "0980",
+          "wire" : "0x8009"
+        },
+        {
+          "label" : "Custom 3",
+          "stored" : "0a80",
+          "wire" : "0x800A"
+        },
+        {
+          "label" : "Auto (White Priority)",
+          "stored" : "2080",
+          "wire" : "0x8020"
+        },
+        {
+          "label" : "Auto (Ambience Priority)",
+          "stored" : "2180",
+          "wire" : "0x8021"
+        }
+      ],
+      "width" : 2
+    }
+  },
+  "file" : {
+    "header_consistent" : true,
+    "magic_ok" : true,
+    "model_field" : "Demo Camera (no hardware)",
+    "payload_length" : "0x4D8",
+    "payload_start" : "0xA8",
+    "size" : 1408,
+    "version" : "0100"
+  },
+  "generated" : "2026-12-09T03:02:13Z",
+  "layout" : {
+    "last_blocks_layout" : {
+      "assumption" : "banks are the last 7 0x400-aligned blocks of the file",
+      "consistent_with_name" : false
+    },
+    "name_encoding" : "ASCII, NUL after the text",
+    "name_mapped" : true,
+    "name_offset" : "0x2C0",
+    "name_probes" : [
+      {
+        "found_at" : "0x2C0",
+        "next_byte" : "0x0",
+        "written" : 8
+      },
+      {
+        "found_at" : "0x2C0",
+        "next_byte" : "0x0",
+        "written" : 25
+      }
+    ],
+    "stride_check_bank" : 1,
+    "stride_measured" : "0x80"
+  },
+  "method" : "C2 written over USB (0xD18C-0xD1A4); settings file read with GetObjectInfo/GetObject(0) after each accepted write; bank restored after each sweep; ISO set by hand on the camera and saved into C2, settings file read after each value",
+  "residue" : {
+    "changed_offsets" : [
+
+    ],
+    "note" : "bytes that differ between the first and last download, outside the volatile bytes and the checksum; a non-empty list means something the bank restore can't reach changed"
+  },
+  "run" : {
+    "auto_update" : "off",
+    "bank" : 2,
+    "bank_count" : 7,
+    "completed" : true,
+    "downloads" : 290,
+    "note" : null,
+    "session_mode" : "same",
+    "stopped_reason" : null,
+    "sweep" : "standard"
+  },
+  "simulated" : true,
+  "tool" : "Fuji Cookbook",
+  "tool_version" : "1.2 (18)",
+  "transport" : "demo",
+  "unknowns" : [
+    "Restart persistence: the run doesn't power-cycle the camera.",
+    "Edited-file acceptance: the mapper never uploads a settings file, so whether the camera accepts an edited file (over USB or Bluetooth) is untested here.",
+    "Volatile bytes were learned from 5 unchanged-state download pairs and may be incomplete.",
+    "Values outside the swept sets are unmapped.",
+    "Values set by hand are labelled as the tester reported them; nothing checks that the camera showed that value."
+  ],
+  "volatile" : {
+    "learned_from_pairs" : 5,
+    "ranges" : [
+
+    ]
+  },
+  "wb_shift_entries" : {
+    "0x2" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Auto",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x4" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Daylight",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x6" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Incandescent",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Underwater",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8001" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Fluorescent 1",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8002" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Fluorescent 2",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8003" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Fluorescent 3",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8006" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Shade",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8007" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Color Temperature (K)",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8008" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Custom 1",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8009" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Custom 2",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x800A" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Custom 3",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8020" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Auto (White Priority)",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    },
+    "0x8021" : {
+      "blue" : {
+        "bytes" : 1,
+        "offset" : "0x29A",
+        "relative_to_name" : "-0x26"
+      },
+      "mode" : "Auto (Ambience Priority)",
+      "red" : {
+        "bytes" : 1,
+        "offset" : "0x298",
+        "relative_to_name" : "-0x28"
+      }
+    }
+  }
+}

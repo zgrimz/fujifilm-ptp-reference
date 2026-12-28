@@ -19,7 +19,7 @@ SKIPPED_DIRS={'.git','.venv','venv','.pytest_cache','.obsidian'}
 STRAY_NAMES={'.DS_Store'}
 STRAY_SUFFIXES=('.pcap','.pcapng','.pcap.gz','.pcapng.gz','.pyc')
 STRAY_GLOBS=('bankprobe-*.json','bankprobe-*.txt')
-STRAY_DIRS={'__pycache__','backups'}
+STRAY_DIRS={'__pycache__','backups','settings-mapper-runs'}
 
 
 def record_files(root):

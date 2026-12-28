@@ -1,0 +1,26 @@
+{
+ "format": "private-source-inventory-v1",
+ "inventoryId": "xt50-20261226-client-reads",
+ "retrievalDateLocal": "2026-12-28",
+ "archive": "maintainers' private archive",
+ "revision": "a68e06d06e66a43a42bdec5318914faa5ae403d4",
+ "directory": "hardware-runs/app-reports-x-t50",
+ "access": "private",
+ "originalsIncluded": false,
+ "retrievedDirectoryFileCount": 111,
+ "inventoryScope": "The two camera reports the maintainers' iOS client exported from the X-T50 on 2026-12-26, each with a read of every bank over USB; not the directory's other reports. A report is named by its place in the day's order; the archive's own name for it ends in the time of its export. Hashes identify entire evidence files, not device identities.",
+ "artifacts": [
+  {
+   "path": "camera-reports/fuji-cookbook-camera-report-X-T50-20261226-1.json",
+   "bytes": 185153,
+   "sha256": "2fd7ea1ebd7c4e9c96d12389bbe5db6457fa15cf5f6641f20f3804492811a78c",
+   "gitBlob": "bc6591ffc498eb7ea844b755317c9aeeff6661f1"
+  },
+  {
+   "path": "camera-reports/fuji-cookbook-camera-report-X-T50-20261226-2.json",
+   "bytes": 200271,
+   "sha256": "051504b3e6c5b196fc2be9a439687ca9ed0b3864fe5af75726f29f8d8c0ea10c",
+   "gitBlob": "fdecc725952ad09e3c9e4edbec11b3b2de0f41eb"
+  }
+ ]
+}

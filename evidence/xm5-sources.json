@@ -1,9 +1,9 @@
 {
  "format": "private-source-inventory-v1",
  "inventoryId": "xm5-owner-report-2026-10-31",
- "retrievalDateLocal": "2026-10-31",
+ "retrievalDateLocal": "2026-12-26",
  "archive": "maintainers' private archive",
- "revision": "9c036138f096136110b6e14983426c53849434af",
+ "revision": "da40e7ee871f38ed8b1a060b8ce8c4fa72d1eebc",
  "directory": "hardware-runs/app-reports-x-m5",
  "access": "private",
  "originalsIncluded": false,

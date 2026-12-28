@@ -1,0 +1,37 @@
+{
+ "public": true,
+ "body": "X-T50 fw 1.32",
+ "source": "This record's docs/12-settings-file.md: settings_mapper.py on one X-T50 fw 1.32, 2026-11-16, with C1-C6's record positions confirmed by a USB read and a Bluetooth backup on 2026-11-22. ISO from 40 read-only surveys on 2026-11-24 with only C7's ISO changed by hand between them. Measured; the 2026-11-16 writes and byte changes are in evidence/xt50-20261116-settings-mapper.",
+ "note": "Image Size and Image Quality are left out: each is stored in two bytes that aren't adjacent, and the mapper reports one offset per setting, the byte that changed in the most of the run's writes, so which byte it reports depends on the values written. The white balance shift offsets are the Auto entry's, the mode the mapper sets before sweeping them. ISO has no bank property, so the mapper doesn't map it; c1_by_hand gives C1's byte at the place in the record where chapter 12 found C7's ISO code, +0xA2, for a client that maps ISO set by hand.",
+ "file_size": 70524,
+ "bank_count": 7,
+ "stride": "0x400",
+ "checksum_offset": "0x108",
+ "c1_name_offset": "0xF9EA",
+ "c1_fields": {
+  "0xD190": "0xF871",
+  "0xD191": "0xF873",
+  "0xD192": "0xF861",
+  "0xD193": "0xF86D",
+  "0xD194": "0xF86F",
+  "0xD195": "0xF87E",
+  "0xD196": "0xF87C",
+  "0xD197": "0xF87D",
+  "0xD198": "0xF880",
+  "0xD199": "0xF7EE",
+  "0xD19A": "0xF7F0",
+  "0xD19B": "0xF7F2",
+  "0xD19C": "0xF78C",
+  "0xD19D": "0xF878",
+  "0xD19E": "0xF87A",
+  "0xD19F": "0xF874",
+  "0xD1A0": "0xF876",
+  "0xD1A1": "0xF828",
+  "0xD1A2": "0xF82B",
+  "0xD1A3": "0xF7B9",
+  "0xD1A4": "0xF7B7"
+ },
+ "c1_by_hand": {
+  "iso": "0xF8A2"
+ }
+}

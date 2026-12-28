@@ -1,0 +1,41 @@
+[package]
+name = "desktop-mapper"
+version = "0.2.0"
+edition = "2024"
+# What its dependencies ask for: eframe 0.38 needs 1.95.
+rust-version = "1.95"
+license = "MIT"
+description = "Finds where a Fujifilm camera keeps each custom setting in its settings backup file, over USB"
+repository = "https://github.com/zgrimz/fujifilm-ptp-reference"
+publish = false
+
+[dependencies]
+chrono = "0.4.46"
+ctrlc = "3"
+dirs = "7.0.0"
+eframe = { version = "0.38.0", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "glow"] }
+getrandom = "0.4.4"
+hmac = "0.13.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+sha2 = "0.11.3"
+zip = { version = "9.9.0", default-features = false, features = ["deflate-flate2"] }
+
+[build-dependencies]
+embed-resource = "3.0.12"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nusb = "0.2.9"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Devices_PortableDevices",
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Direct3D through wgpu, for Windows setups without the OpenGL 2 that glow needs.
+eframe = { version = "0.38.0", default-features = false, features = ["wgpu"] }

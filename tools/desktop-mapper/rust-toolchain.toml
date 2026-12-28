@@ -1,0 +1,4 @@
+# The Rust the programs are built and tested with. rustup uses this toolchain in this folder, and
+# release.sh refuses to build a release with any other.
+[toolchain]
+channel = "1.100.1"

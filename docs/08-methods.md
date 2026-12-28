@@ -98,7 +98,7 @@ In the observed runs, `0xD185` becomes readable after a RAF upload. A property s
 4. Read `0xD185`, and record its length, `numParams`, IOPCode, the resolved table base, and the first 64 bytes.
 5. Stop. Don't write the profile, trigger, or fetch anything.
 
-Possible outcomes include a readable profile, a refused upload, or an accepted upload followed by an unavailable profile. The inspected profiles resolve at `0x1FD`; retain the bytes and investigate a different layout rather than treating that offset as a capability test. A readable profile establishes profile availability; to test rendering, try a controlled conversion next. For failures, record the failed request, response, USB mode, session state, and RAF provenance before drawing a capability conclusion. `GetDevicePropValue(0xD185)` returned `0x2002` in the observed pre-upload state ([profile-read evidence](02-properties.md#bank-and-conversion-control)). [rawji's README](https://github.com/pinpox/rawji/blob/02cb559/README.md#L31-L38) reports the same code for a foreign RAF without naming the failed request; [grawji's description](https://github.com/p5k369/grawji/blob/7cd98fe/src/grawji/camera/core.py#L151-L155) places it at `get_profile`, consistent with its [operation order after `send_raf`](https://github.com/p5k369/grawji/blob/7cd98fe/src/grawji/camera/core.py#L545-L559). [Published: rawji] [Published: grawji] These are published descriptions, not supplied transaction traces. A pre-upload refusal and a post-upload foreign-RAF refusal can therefore come from the same profile-read operation in different states. Neither establishes a refusal of the upload operation itself.
+Possible outcomes include a readable profile, a refused upload, or an accepted upload followed by an unavailable profile. The inspected profiles resolve at `0x1FD`; retain the bytes and investigate a different layout rather than treating that offset as a capability test. A readable profile establishes profile availability; to test rendering, try a controlled conversion next. For failures, record the failed request, response, USB mode, session state, and RAF provenance before drawing a capability conclusion. `GetDevicePropValue(0xD185)` returned `0x2002` in the observed pre-upload state ([profile-read evidence](02-properties.md#bank-and-conversion-control)). [rawji's README](https://github.com/pinpox/rawji/blob/3914183/README.md#L67-L74) reports the same code for a foreign RAF without naming the failed request, and [its code at `3914183`](https://github.com/pinpox/rawji/blob/3914183/src/rawji/fuji_usb.py#L527-L532) places it at the profile read after the upload; [grawji's description](https://github.com/p5k369/grawji/blob/7cd98fe/src/grawji/camera/core.py#L151-L155) places it at `get_profile`, consistent with its [operation order after `send_raf`](https://github.com/p5k369/grawji/blob/7cd98fe/src/grawji/camera/core.py#L545-L559). [Published: rawji] [Published: grawji] These are published descriptions, not supplied transaction traces. A pre-upload refusal and a post-upload foreign-RAF refusal can therefore come from the same profile-read operation in different states. Neither establishes a refusal of the upload operation itself.
 
 ## Persistence check
 
@@ -111,6 +111,52 @@ The final controlled X-T50 fw 1.32 runs kept USB writes through power cycles and
 ## Menu comparison
 
 After decoding a bank, compare every displayed setting against the camera's own menu for that bank. Read-back verification establishes the returned values, not whether the write caused them. It can't prove they mean what the decoder says, because every automatic check agrees with a consistent misreading. A menu mismatch is the most useful thing a new body can produce. One reported exception is a GFX100S fw 2.13 bank at base ISO whose menu showed D-Range Priority **OFF** while `0xD191` held Auto (`0x8000`); see the [owner observation and unresolved follow-up](04-custom-slots.md#the-d-range-priority-interlock).
+
+## Settings-file mapping: establishing an offset
+
+A bank property's code says nothing about where the [settings backup file](12-settings-file.md) stores that setting. To find out, change one setting at a time and compare downloads. [`tools/settings_mapper.py`](../tools/README.md#settings-file-mapper) runs the sweep on a spare bank, names a second bank once to find the spacing, derives the checksum rule from the run, and restores what it wrote. It never uploads a file. Comparisons across runs and power cycles, and settings with no bank property, are left to the operator.
+
+1. Download the file several times with nothing written between. Bytes that differ [change on their own](12-settings-file.md#bytes-that-change-on-their-own), so don't attribute them to a setting. Repeat across sessions and power cycles: a byte can hold still within one run and move between runs.
+2. With the bank saved, write one setting through its bank property, read it back, download the file, and compare it with the download before. The bytes that changed are candidates for that setting, and their new values its stored form. Repeat for every value you intend to claim, and put the setting back after each sweep.
+3. Write the name of a second bank to find the spacing between bank records. Writes to one or two banks don't establish the others' positions: compare a USB read of every bank with a file downloaded in the same state, as [bank records](12-settings-file.md#bank-records) does.
+4. Look for bytes that change with every write: a checksum candidate. Derive a rule and test it on every pair of downloads that differ, including pairs from separate runs. See [the checksum](12-settings-file.md#checksum).
+5. For a setting with no bank property, such as ISO, set each value on the camera, save it into the bank, and compare downloads. Add controls with nothing changed, with the change left unsaved, and with another shooting bank, which separate the bank's byte from the live state's ([how it was measured](12-settings-file.md#how-it-was-measured)).
+
+Record the body, firmware, attached lens, image format, ISO, shooting bank, and **AUTO UPDATE CUSTOM SETTING** state with the run.
+
+What misleads:
+
+- One setting can occupy two bytes, and one write can move bytes that belong to something else. On the X-T50, Image Size and Image Quality each take two bytes, an ACROS or Monochrome write also moves a second byte, and a Kelvin write cleared a stored shift. See [fields](12-settings-file.md#fields), [film simulation codes](12-settings-file.md#film-simulation-codes), and [white balance shifts](12-settings-file.md#white-balance-shifts).
+- A file of the same size and header form can still have another layout: the [X-E5's](12-settings-file.md#x-e5-from-an-owners-mapping-runs) does. Map each body and firmware.
+- A whole-file checksum constant that fits one run can fail on the next, if a byte the checksum leaves out changed between them.
+- A map comes from downloads. It doesn't establish that the camera takes an edited file; that needs a restore check.
+- The file holds the body's serial number. Publish derived offsets and values, not the file.
+
+## Restore check: establishing what a restore did
+
+1. Take a fresh backup, and keep it and the file you send.
+2. Change one thing, by a stored form and checksum rule already mapped. An unchanged restore tests the transfer, but can't show whether the camera applied the file.
+3. Restore it, and keep the camera's answers, the waits between transfers, and how the upload ended.
+4. Download the file again and compare all of it with the file sent, apart from the [bytes that change on their own](12-settings-file.md#bytes-that-change-on-their-own).
+5. Check it in the other ways the claim needs, and name each check in the record, because none stands in for another ([what the X-T50 did](13-bluetooth-backup.md#what-the-x-t50-did)):
+
+| Check | What it shows |
+|--|--|
+| The transfer's last state | That the upload ended normally, not what the camera kept |
+| A download afterward | What the file then held |
+| A USB read | What the bank properties give; ISO has none |
+| The camera's menu | What the camera displays |
+| A photo | What it shot with |
+| A download after the camera was switched off and on | What it kept |
+
+6. Restore the backup from step 1, and check that too.
+
+What misleads:
+
+- A download that matches the original can't tell a file the camera refused from one it ignored. In the one test of a wrong checksum, it couldn't rule out a recomputed checksum either.
+- The camera, its operator, or another client can change a bank between a restore and a later backup. Take the comparison download straight away, and record anything done before the next one.
+- A refused request can come from timing or the camera's screen instead of the file. The X-T50 answered busy to a request sent in the same second as the last transfer's result, and to one sent with its Q menu open. See [what it needs before a backup](13-bluetooth-backup.md#what-an-x-t50-needs-before-a-backup).
+- A restore that worked for one bank, one setting, or one value covers that case. [Not established](13-bluetooth-backup.md#not-established) lists what the X-T50's restores leave open.
 
 ## Comparing two renders
 

@@ -1,0 +1,104 @@
+{
+  "by_hand" : {
+    "iso" : {
+      "changed_with_field" : [
+        {
+          "offset" : "0x360"
+        }
+      ],
+      "offset" : "0x108",
+      "status" : "mapped",
+      "values" : [
+        {
+          "copies" : [
+            "01"
+          ],
+          "label" : "L 64",
+          "stored" : "0f"
+        },
+        {
+          "copies" : [
+            "02"
+          ],
+          "label" : "L 80",
+          "stored" : "10"
+        },
+        {
+          "copies" : [
+            "03"
+          ],
+          "label" : "L 100",
+          "stored" : "11"
+        }
+      ],
+      "width" : 1
+    }
+  },
+  "camera" : {
+    "firmware" : null,
+    "model" : "FUJIFILM X-T99"
+  },
+  "changes_with_any_setting" : [
+
+  ],
+  "checksum" : {
+    "fit" : "learned volatile bytes excluded",
+    "offsets" : [
+      "0x108",
+      "0x360"
+    ],
+    "rule" : "low u16 changes by the sum of (new - old) over every other changed byte, mod 65536",
+    "status" : "ambiguous",
+    "transitions_fitted" : 3,
+    "transitions_with_changes" : 3
+  },
+  "fields" : {
+
+  },
+  "file" : {
+    "header_consistent" : true,
+    "magic_ok" : true,
+    "model_field" : "FUJIFILM X-T99",
+    "payload_length" : "0x4D8",
+    "payload_start" : "0xA8",
+    "size" : 1408,
+    "version" : "0100"
+  },
+  "generated" : "2026-12-09T03:02:13Z",
+  "layout" : {
+    "name_mapped" : false
+  },
+  "method" : "settings file read over USB with GetObjectInfo/GetObject(0), 7 times; nothing written; ISO set by hand on the camera and saved into C3, settings file read after each value",
+  "residue" : null,
+  "run" : {
+    "auto_update" : "on",
+    "bank" : 3,
+    "bank_count" : null,
+    "completed" : true,
+    "downloads" : 7,
+    "note" : null,
+    "session_mode" : "same",
+    "stopped_reason" : null,
+    "sweep" : null
+  },
+  "simulated" : true,
+  "tool" : "Fuji Cookbook",
+  "tool_version" : "1.2 (18)",
+  "transport" : "demo",
+  "unknowns" : [
+    "Restart persistence: the run doesn't power-cycle the camera.",
+    "Edited-file acceptance: the mapper never uploads a settings file, so whether the camera accepts an edited file (over USB or Bluetooth) is untested here.",
+    "Volatile bytes were learned from 3 unchanged-state download pairs and may be incomplete.",
+    "Values outside the swept sets are unmapped.",
+    "Values set by hand are labelled as the tester reported them; nothing checks that the camera showed that value."
+  ],
+  "volatile" : {
+    "learned_from_pairs" : 3,
+    "ranges" : [
+
+    ]
+  },
+  "wb_shift_entries" : {
+
+  }
+}

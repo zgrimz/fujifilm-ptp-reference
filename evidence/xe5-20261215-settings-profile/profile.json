@@ -1,0 +1,1696 @@
+{
+ "by_hand": {
+  "iso": {
+   "also_changed": [
+    {
+     "c1_offset": "0xF724",
+     "offset": "0xF724",
+     "relative": "-0xDC",
+     "times": 8
+    },
+    {
+     "c1_offset": "0xF885",
+     "offset": "0xF885",
+     "relative": "+0x85",
+     "times": 3
+    }
+   ],
+   "c1_offset": "0xF882",
+   "not_offered": [
+    "L 125"
+   ],
+   "offset": "0xF882",
+   "relative": "+0x82",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "L 64",
+     "stored": "0c"
+    },
+    {
+     "label": "L 80",
+     "stored": "0d"
+    },
+    {
+     "label": "L 100",
+     "stored": "0e"
+    },
+    {
+     "label": "125",
+     "stored": "26"
+    },
+    {
+     "label": "160",
+     "stored": "27"
+    },
+    {
+     "label": "200",
+     "stored": "0f"
+    },
+    {
+     "label": "250",
+     "stored": "10"
+    },
+    {
+     "label": "320",
+     "stored": "11"
+    },
+    {
+     "label": "400",
+     "stored": "12"
+    },
+    {
+     "label": "500",
+     "stored": "13"
+    },
+    {
+     "label": "800",
+     "stored": "15"
+    },
+    {
+     "label": "1000",
+     "stored": "16"
+    },
+    {
+     "label": "1250",
+     "stored": "17"
+    },
+    {
+     "label": "1600",
+     "stored": "18"
+    },
+    {
+     "label": "2000",
+     "stored": "19"
+    },
+    {
+     "label": "2500",
+     "stored": "1a"
+    },
+    {
+     "label": "3200",
+     "stored": "1b"
+    },
+    {
+     "label": "4000",
+     "stored": "1c"
+    },
+    {
+     "label": "5000",
+     "stored": "1d"
+    },
+    {
+     "label": "6400",
+     "stored": "1e"
+    },
+    {
+     "label": "8000",
+     "stored": "1f"
+    },
+    {
+     "label": "10000",
+     "stored": "20"
+    },
+    {
+     "label": "12800",
+     "stored": "21"
+    },
+    {
+     "label": "H 25600",
+     "stored": "22"
+    },
+    {
+     "label": "H 51200",
+     "stored": "23"
+    },
+    {
+     "label": "AUTO1",
+     "stored": "01"
+    },
+    {
+     "label": "AUTO2",
+     "stored": "02"
+    },
+    {
+     "label": "AUTO3",
+     "stored": "03"
+    },
+    {
+     "label": "640",
+     "stored": "14"
+    }
+   ],
+   "width": 1
+  }
+ },
+ "camera": {
+  "firmware": "1.12",
+  "model": "X-E5"
+ },
+ "changes_with_any_setting": [],
+ "checksum": {
+  "fit": "learned volatile bytes excluded",
+  "full_sum_constant": {
+   "exclusions_tested": {
+    "field_and_volatile": false,
+    "field_only": false
+   },
+   "note": "the constant's value is kept in analysis-private.json"
+  },
+  "high_u16_changed": false,
+  "offset": "0x120",
+  "offsets": [
+   "0x120"
+  ],
+  "rule": "low u16 changes by the sum of (new - old) over every other changed byte, mod 65536",
+  "status": "found",
+  "transitions_fitted": 202,
+  "transitions_with_changes": 202,
+  "width_fitted": [
+   2,
+   4
+  ]
+ },
+ "collected_by": {
+  "tool": "desktop-mapper",
+  "tool_version": "0.1.0"
+ },
+ "fields": {
+  "clarity": {
+   "c1_offset": "0xF815",
+   "code": "0xD1A2",
+   "offset": "0xF815",
+   "relative": "+0x15",
+   "status": "mapped",
+   "transform": "raw = 1 * value +6",
+   "values": [
+    {
+     "stored": "01",
+     "value": -5,
+     "wire": "0xFFCE"
+    },
+    {
+     "stored": "02",
+     "value": -4,
+     "wire": "0xFFD8"
+    },
+    {
+     "stored": "03",
+     "value": -3,
+     "wire": "0xFFE2"
+    },
+    {
+     "stored": "04",
+     "value": -2,
+     "wire": "0xFFEC"
+    },
+    {
+     "stored": "05",
+     "value": -1,
+     "wire": "0xFFF6"
+    },
+    {
+     "stored": "06",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "07",
+     "value": 1,
+     "wire": "0xA"
+    },
+    {
+     "stored": "08",
+     "value": 2,
+     "wire": "0x14"
+    },
+    {
+     "stored": "09",
+     "value": 3,
+     "wire": "0x1E"
+    },
+    {
+     "stored": "0a",
+     "value": 4,
+     "wire": "0x28"
+    },
+    {
+     "stored": "0b",
+     "value": 5,
+     "wire": "0x32"
+    }
+   ],
+   "width": 1
+  },
+  "color": {
+   "c1_offset": "0xF85F",
+   "code": "0xD19F",
+   "offset": "0xF85F",
+   "preconditions": {
+    "0xD192": "0x1"
+   },
+   "relative": "+0x5F",
+   "status": "mapped",
+   "transform": "no single linear rule; see values",
+   "values": [
+    {
+     "stored": "0a",
+     "value": -4,
+     "wire": "0xFFD8"
+    },
+    {
+     "stored": "09",
+     "value": -3,
+     "wire": "0xFFE2"
+    },
+    {
+     "stored": "07",
+     "value": -2,
+     "wire": "0xFFEC"
+    },
+    {
+     "stored": "08",
+     "value": -1,
+     "wire": "0xFFF6"
+    },
+    {
+     "stored": "00",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "06",
+     "value": 1,
+     "wire": "0xA"
+    },
+    {
+     "stored": "05",
+     "value": 2,
+     "wire": "0x14"
+    },
+    {
+     "stored": "04",
+     "value": 3,
+     "wire": "0x1E"
+    },
+    {
+     "stored": "03",
+     "value": 4,
+     "wire": "0x28"
+    }
+   ],
+   "width": 1
+  },
+  "color_chrome": {
+   "c1_offset": "0xF867",
+   "code": "0xD196",
+   "offset": "0xF867",
+   "relative": "+0x67",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Off",
+     "stored": "00",
+     "wire": "0x1"
+    },
+    {
+     "label": "Weak",
+     "stored": "01",
+     "wire": "0x2"
+    },
+    {
+     "label": "Strong",
+     "stored": "02",
+     "wire": "0x3"
+    }
+   ],
+   "width": 1
+  },
+  "color_chrome_fx_blue": {
+   "c1_offset": "0xF868",
+   "code": "0xD197",
+   "offset": "0xF868",
+   "relative": "+0x68",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Off",
+     "stored": "00",
+     "wire": "0x1"
+    },
+    {
+     "label": "Weak",
+     "stored": "01",
+     "wire": "0x2"
+    },
+    {
+     "label": "Strong",
+     "stored": "02",
+     "wire": "0x3"
+    }
+   ],
+   "width": 1
+  },
+  "color_space": {
+   "c1_offset": "0xF7A5",
+   "code": "0xD1A4",
+   "offset": "0xF7A5",
+   "relative": "-0x5B",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "sRGB",
+     "stored": "00",
+     "wire": "0x1"
+    },
+    {
+     "label": "Adobe RGB",
+     "stored": "01",
+     "wire": "0x2"
+    }
+   ],
+   "width": 1
+  },
+  "d_range_priority": {
+   "c1_offset": "0xF85E",
+   "code": "0xD191",
+   "offset": "0xF85E",
+   "relative": "+0x5E",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Off",
+     "stored": "04",
+     "wire": "0x0"
+    },
+    {
+     "label": "Weak",
+     "stored": "03",
+     "wire": "0x1"
+    },
+    {
+     "label": "Strong",
+     "stored": "02",
+     "wire": "0x2"
+    },
+    {
+     "label": "Auto",
+     "stored": "00",
+     "wire": "0x8000"
+    }
+   ],
+   "width": 1
+  },
+  "dynamic_range": {
+   "c1_offset": "0xF85C",
+   "code": "0xD190",
+   "offset": "0xF85C",
+   "preconditions": {
+    "0xD191": "0x0"
+   },
+   "relative": "+0x5C",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "DR100",
+     "stored": "01",
+     "wire": "0x64"
+    },
+    {
+     "label": "DR200",
+     "stored": "02",
+     "wire": "0xC8"
+    },
+    {
+     "label": "DR400",
+     "stored": "03",
+     "wire": "0x190"
+    },
+    {
+     "label": "Auto",
+     "stored": "00",
+     "wire": "0xFFFF"
+    }
+   ],
+   "width": 1
+  },
+  "film_simulation": {
+   "also_changed": [
+    {
+     "c1_offset": "0xF84E",
+     "offset": "0xF84E",
+     "relative": "+0x4E",
+     "times": 3
+    },
+    {
+     "c1_offset": "0xF851",
+     "offset": "0xF851",
+     "relative": "+0x51",
+     "times": 4
+    }
+   ],
+   "c1_offset": "0xF84B",
+   "code": "0xD192",
+   "offset": "0xF84B",
+   "relative": "+0x4B",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "PROVIA",
+     "stored": "01",
+     "wire": "0x1"
+    },
+    {
+     "label": "Velvia",
+     "stored": "04",
+     "wire": "0x2"
+    },
+    {
+     "label": "ASTIA",
+     "stored": "02",
+     "wire": "0x3"
+    },
+    {
+     "label": "PRO Neg. Hi",
+     "stored": "0e",
+     "wire": "0x4"
+    },
+    {
+     "label": "PRO Neg. Std",
+     "stored": "0d",
+     "wire": "0x5"
+    },
+    {
+     "label": "Monochrome",
+     "stored": "09",
+     "wire": "0x6"
+    },
+    {
+     "label": "Monochrome + Ye",
+     "stored": "0b",
+     "wire": "0x7"
+    },
+    {
+     "label": "Monochrome + R",
+     "stored": "0a",
+     "wire": "0x8"
+    },
+    {
+     "label": "Monochrome + G",
+     "stored": "0c",
+     "wire": "0x9"
+    },
+    {
+     "label": "Sepia",
+     "stored": "06",
+     "wire": "0xA"
+    },
+    {
+     "label": "Classic Chrome",
+     "stored": "0f",
+     "wire": "0xB"
+    },
+    {
+     "label": "ACROS",
+     "stored": "16",
+     "wire": "0xC"
+    },
+    {
+     "label": "ACROS + Ye",
+     "stored": "18",
+     "wire": "0xD"
+    },
+    {
+     "label": "ACROS + R",
+     "stored": "17",
+     "wire": "0xE"
+    },
+    {
+     "label": "ACROS + G",
+     "stored": "19",
+     "wire": "0xF"
+    },
+    {
+     "label": "ETERNA",
+     "stored": "13",
+     "wire": "0x10"
+    },
+    {
+     "label": "Classic Neg.",
+     "stored": "10",
+     "wire": "0x11"
+    },
+    {
+     "label": "ETERNA Bleach Bypass",
+     "stored": "14",
+     "wire": "0x12"
+    },
+    {
+     "label": "Nostalgic Neg.",
+     "stored": "11",
+     "wire": "0x13"
+    },
+    {
+     "label": "REALA ACE",
+     "stored": "12",
+     "wire": "0x14"
+    }
+   ],
+   "width": 1
+  },
+  "grain": {
+   "c1_offset": "0xF869",
+   "code": "0xD195",
+   "not_matched_on_read_back": [
+    {
+     "outcome": "semantic-only",
+     "read": "0x7",
+     "wire": "0x1"
+    }
+   ],
+   "offset": "0xF869",
+   "relative": "+0x69",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Weak, Small",
+     "stored": "0100",
+     "wire": "0x2"
+    },
+    {
+     "label": "Strong, Small",
+     "stored": "0000",
+     "wire": "0x3"
+    },
+    {
+     "label": "Weak, Large",
+     "stored": "0101",
+     "wire": "0x4"
+    },
+    {
+     "label": "Strong, Large",
+     "stored": "0001",
+     "wire": "0x5"
+    },
+    {
+     "label": "Off",
+     "read_back": "0x7",
+     "stored": "0201",
+     "wire": "0x1"
+    }
+   ],
+   "width": 2
+  },
+  "high_iso_nr": {
+   "c1_offset": "0xF810",
+   "code": "0xD1A1",
+   "offset": "0xF810",
+   "relative": "+0x10",
+   "status": "mapped",
+   "transform": "raw = 1 * value +4",
+   "values": [
+    {
+     "stored": "00",
+     "value": -4,
+     "wire": "0x8000"
+    },
+    {
+     "stored": "01",
+     "value": -3,
+     "wire": "0x7000"
+    },
+    {
+     "stored": "02",
+     "value": -2,
+     "wire": "0x4000"
+    },
+    {
+     "stored": "03",
+     "value": -1,
+     "wire": "0x3000"
+    },
+    {
+     "stored": "04",
+     "value": 0,
+     "wire": "0x2000"
+    },
+    {
+     "stored": "05",
+     "value": 1,
+     "wire": "0x1000"
+    },
+    {
+     "stored": "06",
+     "value": 2,
+     "wire": "0x0"
+    },
+    {
+     "stored": "07",
+     "value": 3,
+     "wire": "0x6000"
+    },
+    {
+     "stored": "08",
+     "value": 4,
+     "wire": "0x5000"
+    }
+   ],
+   "width": 1
+  },
+  "highlight": {
+   "c1_offset": "0xF863",
+   "code": "0xD19D",
+   "offset": "0xF863",
+   "preconditions": {
+    "0xD191": "0x0"
+   },
+   "relative": "+0x63",
+   "status": "mapped",
+   "transform": "raw = 2 * value +4",
+   "values": [
+    {
+     "stored": "00",
+     "value": -2,
+     "wire": "0xFFEC"
+    },
+    {
+     "stored": "01",
+     "value": -1.5,
+     "wire": "0xFFF1"
+    },
+    {
+     "stored": "02",
+     "value": -1,
+     "wire": "0xFFF6"
+    },
+    {
+     "stored": "03",
+     "value": -0.5,
+     "wire": "0xFFFB"
+    },
+    {
+     "stored": "04",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "05",
+     "value": 0.5,
+     "wire": "0x5"
+    },
+    {
+     "stored": "06",
+     "value": 1,
+     "wire": "0xA"
+    },
+    {
+     "stored": "07",
+     "value": 1.5,
+     "wire": "0xF"
+    },
+    {
+     "stored": "08",
+     "value": 2,
+     "wire": "0x14"
+    },
+    {
+     "stored": "09",
+     "value": 2.5,
+     "wire": "0x19"
+    },
+    {
+     "stored": "0a",
+     "value": 3,
+     "wire": "0x1E"
+    },
+    {
+     "stored": "0b",
+     "value": 3.5,
+     "wire": "0x23"
+    },
+    {
+     "stored": "0c",
+     "value": 4,
+     "wire": "0x28"
+    }
+   ],
+   "width": 1
+  },
+  "image_quality": {
+   "also_changed": [
+    {
+     "c1_offset": "0xF7A2",
+     "offset": "0xF7A2",
+     "relative": "-0x5E",
+     "times": 3
+    }
+   ],
+   "c1_offset": "0xF819",
+   "code": "0xD18F",
+   "offset": "0xF819",
+   "relative": "+0x19",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "RAW",
+     "stored": "04",
+     "wire": "0x1"
+    },
+    {
+     "label": "FINE",
+     "stored": "00",
+     "wire": "0x2"
+    },
+    {
+     "label": "NORMAL",
+     "stored": "01",
+     "wire": "0x3"
+    },
+    {
+     "label": "FINE+RAW",
+     "stored": "02",
+     "wire": "0x4"
+    },
+    {
+     "label": "NORMAL+RAW",
+     "stored": "03",
+     "wire": "0x5"
+    }
+   ],
+   "width": 1
+  },
+  "image_size": {
+   "also_changed": [
+    {
+     "c1_offset": "0xF818",
+     "offset": "0xF818",
+     "relative": "+0x18",
+     "times": 2
+    }
+   ],
+   "c1_offset": "0xF816",
+   "code": "0xD18E",
+   "offset": "0xF816",
+   "relative": "+0x16",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "S 3:2",
+     "stored": "02",
+     "wire": "0x1"
+    },
+    {
+     "label": "M 3:2",
+     "stored": "01",
+     "wire": "0x4"
+    },
+    {
+     "label": "L 3:2",
+     "stored": "00",
+     "wire": "0x7"
+    },
+    {
+     "label": "L 16:9",
+     "stored": "00",
+     "wire": "0x8"
+    },
+    {
+     "label": "L 1:1",
+     "stored": "00",
+     "wire": "0x9"
+    }
+   ],
+   "width": 1
+  },
+  "kelvin": {
+   "c1_offset": "0xF784",
+   "code": "0xD19C",
+   "offset": "0xF784",
+   "preconditions": {
+    "0xD199": "0x8007"
+   },
+   "relative": "-0x7C",
+   "status": "mapped",
+   "transform": "raw = 1 * value +0",
+   "values": [
+    {
+     "stored": "c409",
+     "value": 2500,
+     "wire": "0x9C4"
+    },
+    {
+     "stored": "b80b",
+     "value": 3000,
+     "wire": "0xBB8"
+    },
+    {
+     "stored": "b414",
+     "value": 5300,
+     "wire": "0x14B4"
+    },
+    {
+     "stored": "6419",
+     "value": 6500,
+     "wire": "0x1964"
+    },
+    {
+     "stored": "1027",
+     "value": 10000,
+     "wire": "0x2710"
+    }
+   ],
+   "width": 2
+  },
+  "lens_modulation_optimizer": {
+   "c1_offset": "0xF7A7",
+   "code": "0xD1A3",
+   "offset": "0xF7A7",
+   "relative": "-0x59",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "On",
+     "stored": "00",
+     "wire": "0x1"
+    },
+    {
+     "label": "Off",
+     "stored": "01",
+     "wire": "0x2"
+    }
+   ],
+   "width": 1
+  },
+  "mono_mg": {
+   "code": "0xD194",
+   "preconditions": {
+    "0xD192": "0xC"
+   },
+   "refused": [
+    {
+     "rc": "0x201C",
+     "wire": "0xFF4C"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xFF9C"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xFFF6"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0x0"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xA"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0x64"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xB4"
+    }
+   ],
+   "status": "no accepted write"
+  },
+  "mono_wc": {
+   "code": "0xD193",
+   "preconditions": {
+    "0xD192": "0xC"
+   },
+   "refused": [
+    {
+     "rc": "0x201C",
+     "wire": "0xFF4C"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xFF9C"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xFFF6"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0x0"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xA"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0x64"
+    },
+    {
+     "rc": "0x201C",
+     "wire": "0xB4"
+    }
+   ],
+   "status": "no accepted write"
+  },
+  "shadow": {
+   "c1_offset": "0xF865",
+   "code": "0xD19E",
+   "offset": "0xF865",
+   "preconditions": {
+    "0xD191": "0x0"
+   },
+   "relative": "+0x65",
+   "status": "mapped",
+   "transform": "raw = 2 * value +4",
+   "values": [
+    {
+     "stored": "00",
+     "value": -2,
+     "wire": "0xFFEC"
+    },
+    {
+     "stored": "01",
+     "value": -1.5,
+     "wire": "0xFFF1"
+    },
+    {
+     "stored": "02",
+     "value": -1,
+     "wire": "0xFFF6"
+    },
+    {
+     "stored": "03",
+     "value": -0.5,
+     "wire": "0xFFFB"
+    },
+    {
+     "stored": "04",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "05",
+     "value": 0.5,
+     "wire": "0x5"
+    },
+    {
+     "stored": "06",
+     "value": 1,
+     "wire": "0xA"
+    },
+    {
+     "stored": "07",
+     "value": 1.5,
+     "wire": "0xF"
+    },
+    {
+     "stored": "08",
+     "value": 2,
+     "wire": "0x14"
+    },
+    {
+     "stored": "09",
+     "value": 2.5,
+     "wire": "0x19"
+    },
+    {
+     "stored": "0a",
+     "value": 3,
+     "wire": "0x1E"
+    },
+    {
+     "stored": "0b",
+     "value": 3.5,
+     "wire": "0x23"
+    },
+    {
+     "stored": "0c",
+     "value": 4,
+     "wire": "0x28"
+    }
+   ],
+   "width": 1
+  },
+  "sharpness": {
+   "c1_offset": "0xF861",
+   "code": "0xD1A0",
+   "offset": "0xF861",
+   "relative": "+0x61",
+   "status": "mapped",
+   "transform": "raw = -1 * value +4",
+   "values": [
+    {
+     "stored": "08",
+     "value": -4,
+     "wire": "0xFFD8"
+    },
+    {
+     "stored": "07",
+     "value": -3,
+     "wire": "0xFFE2"
+    },
+    {
+     "stored": "06",
+     "value": -2,
+     "wire": "0xFFEC"
+    },
+    {
+     "stored": "05",
+     "value": -1,
+     "wire": "0xFFF6"
+    },
+    {
+     "stored": "04",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "03",
+     "value": 1,
+     "wire": "0xA"
+    },
+    {
+     "stored": "02",
+     "value": 2,
+     "wire": "0x14"
+    },
+    {
+     "stored": "01",
+     "value": 3,
+     "wire": "0x1E"
+    },
+    {
+     "stored": "00",
+     "value": 4,
+     "wire": "0x28"
+    }
+   ],
+   "width": 1
+  },
+  "smooth_skin": {
+   "c1_offset": "0xF86B",
+   "code": "0xD198",
+   "offset": "0xF86B",
+   "relative": "+0x6B",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Off",
+     "stored": "00",
+     "wire": "0x1"
+    },
+    {
+     "label": "Weak",
+     "stored": "01",
+     "wire": "0x2"
+    },
+    {
+     "label": "Strong",
+     "stored": "02",
+     "wire": "0x3"
+    }
+   ],
+   "width": 1
+  },
+  "wb_shift_blue": {
+   "c1_offset": "0xF7DA",
+   "code": "0xD19B",
+   "offset": "0xF7DA",
+   "preconditions": {
+    "0xD199": "0x2"
+   },
+   "relative": "-0x26",
+   "status": "mapped",
+   "transform": "raw = -1 * value +9",
+   "values": [
+    {
+     "stored": "12",
+     "value": -9,
+     "wire": "0xFFF7"
+    },
+    {
+     "stored": "11",
+     "value": -8,
+     "wire": "0xFFF8"
+    },
+    {
+     "stored": "10",
+     "value": -7,
+     "wire": "0xFFF9"
+    },
+    {
+     "stored": "0f",
+     "value": -6,
+     "wire": "0xFFFA"
+    },
+    {
+     "stored": "0e",
+     "value": -5,
+     "wire": "0xFFFB"
+    },
+    {
+     "stored": "0d",
+     "value": -4,
+     "wire": "0xFFFC"
+    },
+    {
+     "stored": "0c",
+     "value": -3,
+     "wire": "0xFFFD"
+    },
+    {
+     "stored": "0b",
+     "value": -2,
+     "wire": "0xFFFE"
+    },
+    {
+     "stored": "0a",
+     "value": -1,
+     "wire": "0xFFFF"
+    },
+    {
+     "stored": "09",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "08",
+     "value": 1,
+     "wire": "0x1"
+    },
+    {
+     "stored": "07",
+     "value": 2,
+     "wire": "0x2"
+    },
+    {
+     "stored": "06",
+     "value": 3,
+     "wire": "0x3"
+    },
+    {
+     "stored": "05",
+     "value": 4,
+     "wire": "0x4"
+    },
+    {
+     "stored": "04",
+     "value": 5,
+     "wire": "0x5"
+    },
+    {
+     "stored": "03",
+     "value": 6,
+     "wire": "0x6"
+    },
+    {
+     "stored": "02",
+     "value": 7,
+     "wire": "0x7"
+    },
+    {
+     "stored": "01",
+     "value": 8,
+     "wire": "0x8"
+    },
+    {
+     "stored": "00",
+     "value": 9,
+     "wire": "0x9"
+    }
+   ],
+   "width": 1
+  },
+  "wb_shift_red": {
+   "c1_offset": "0xF7D8",
+   "code": "0xD19A",
+   "offset": "0xF7D8",
+   "preconditions": {
+    "0xD199": "0x2"
+   },
+   "relative": "-0x28",
+   "status": "mapped",
+   "transform": "raw = -1 * value +9",
+   "values": [
+    {
+     "stored": "12",
+     "value": -9,
+     "wire": "0xFFF7"
+    },
+    {
+     "stored": "11",
+     "value": -8,
+     "wire": "0xFFF8"
+    },
+    {
+     "stored": "10",
+     "value": -7,
+     "wire": "0xFFF9"
+    },
+    {
+     "stored": "0f",
+     "value": -6,
+     "wire": "0xFFFA"
+    },
+    {
+     "stored": "0e",
+     "value": -5,
+     "wire": "0xFFFB"
+    },
+    {
+     "stored": "0d",
+     "value": -4,
+     "wire": "0xFFFC"
+    },
+    {
+     "stored": "0c",
+     "value": -3,
+     "wire": "0xFFFD"
+    },
+    {
+     "stored": "0b",
+     "value": -2,
+     "wire": "0xFFFE"
+    },
+    {
+     "stored": "0a",
+     "value": -1,
+     "wire": "0xFFFF"
+    },
+    {
+     "stored": "09",
+     "value": 0,
+     "wire": "0x0"
+    },
+    {
+     "stored": "08",
+     "value": 1,
+     "wire": "0x1"
+    },
+    {
+     "stored": "07",
+     "value": 2,
+     "wire": "0x2"
+    },
+    {
+     "stored": "06",
+     "value": 3,
+     "wire": "0x3"
+    },
+    {
+     "stored": "05",
+     "value": 4,
+     "wire": "0x4"
+    },
+    {
+     "stored": "04",
+     "value": 5,
+     "wire": "0x5"
+    },
+    {
+     "stored": "03",
+     "value": 6,
+     "wire": "0x6"
+    },
+    {
+     "stored": "02",
+     "value": 7,
+     "wire": "0x7"
+    },
+    {
+     "stored": "01",
+     "value": 8,
+     "wire": "0x8"
+    },
+    {
+     "stored": "00",
+     "value": 9,
+     "wire": "0x9"
+    }
+   ],
+   "width": 1
+  },
+  "white_balance": {
+   "c1_offset": "0xF7D6",
+   "code": "0xD199",
+   "offset": "0xF7D6",
+   "relative": "-0x2A",
+   "status": "mapped",
+   "values": [
+    {
+     "label": "Auto",
+     "stored": "00",
+     "wire": "0x2"
+    },
+    {
+     "label": "Daylight",
+     "stored": "03",
+     "wire": "0x4"
+    },
+    {
+     "label": "Incandescent",
+     "stored": "08",
+     "wire": "0x6"
+    },
+    {
+     "label": "Underwater",
+     "stored": "09",
+     "wire": "0x8"
+    },
+    {
+     "label": "Fluorescent 1",
+     "stored": "05",
+     "wire": "0x8001"
+    },
+    {
+     "label": "Fluorescent 2",
+     "stored": "06",
+     "wire": "0x8002"
+    },
+    {
+     "label": "Fluorescent 3",
+     "stored": "07",
+     "wire": "0x8003"
+    },
+    {
+     "label": "Shade",
+     "stored": "04",
+     "wire": "0x8006"
+    },
+    {
+     "label": "Color temperature",
+     "stored": "0a",
+     "wire": "0x8007"
+    },
+    {
+     "label": "Custom 1",
+     "stored": "0b",
+     "wire": "0x8008"
+    },
+    {
+     "label": "Custom 2",
+     "stored": "0c",
+     "wire": "0x8009"
+    },
+    {
+     "label": "Custom 3",
+     "stored": "0d",
+     "wire": "0x800A"
+    },
+    {
+     "label": "Auto White Priority",
+     "stored": "01",
+     "wire": "0x8020"
+    },
+    {
+     "label": "Auto Ambience Priority",
+     "stored": "02",
+     "wire": "0x8021"
+    }
+   ],
+   "width": 1
+  }
+ },
+ "file": {
+  "header_consistent": true,
+  "magic_ok": true,
+  "model_field": "X-E5",
+  "payload_length": "0x112D4",
+  "payload_start": "0xA8",
+  "size": 70524,
+  "version": "0100"
+ },
+ "generated": "2026-12-16",
+ "layout": {
+  "last_blocks_layout": {
+   "assumption": "banks are the last 7 0x400-aligned blocks of the file",
+   "consistent_with_name": true
+  },
+  "name_encoding": "ASCII, NUL after the text",
+  "name_mapped": true,
+  "name_offset": "0xF9AD",
+  "name_probes": [
+   {
+    "found_at": "0xF9AD",
+    "next_byte": "0x0",
+    "written": 8
+   },
+   {
+    "found_at": "0xF9AD",
+    "next_byte": "0x0",
+    "written": 25
+   }
+  ],
+  "name_relative": "+0x1AD",
+  "record_start_c1": "0xF800",
+  "record_start_target": "0xF800",
+  "stride_check_bank": 2,
+  "stride_measured": "0x400"
+ },
+ "method": "bank C1 written over USB (0xD18C-0xD1A4); settings file read with GetObjectInfo/GetObject(0) after each accepted write; bank restored after each sweep",
+ "residue": {
+  "changed_offsets": [],
+  "note": "bytes that differ between the first and last download, outside the volatile bytes and the checksum; a non-empty list means something the bank restore can't reach changed"
+ },
+ "run": {
+  "auto_update": "unknown",
+  "bank": 1,
+  "bank_count": 7,
+  "completed": true,
+  "downloads": 266,
+  "note": null,
+  "session_mode": "same",
+  "stopped_reason": null,
+  "sweep": "standard"
+ },
+ "simulated": false,
+ "tool": "settings_mapper.py",
+ "tool_version": "0.1",
+ "transport": "WPD",
+ "unknowns": [
+  "Restart persistence: the run doesn't power-cycle the camera.",
+  "Edited-file acceptance: this tool never uploads a settings file, so whether the camera accepts an edited file (over USB or Bluetooth) is untested here.",
+  "Volatile bytes were learned from 3 unchanged-state download pairs and may be incomplete.",
+  "Values outside the swept sets are unmapped.",
+  "Full checksum formula: no constant fits with the exclusions tested; the incremental rule still holds for the changes made here."
+ ],
+ "volatile": {
+  "learned_from_pairs": 3,
+  "ranges": []
+ },
+ "wb_shift_entries": {
+  "0x2": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7DA",
+    "offset": "0xF7DA",
+    "relative": "-0x26"
+   },
+   "mode": "Auto",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7D8",
+    "offset": "0xF7D8",
+    "relative": "-0x28"
+   }
+  },
+  "0x4": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7F6",
+    "offset": "0xF7F6",
+    "relative": "-0xA"
+   },
+   "mode": "Daylight",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7F4",
+    "offset": "0xF7F4",
+    "relative": "-0xC"
+   }
+  },
+  "0x6": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF80A",
+    "offset": "0xF80A",
+    "relative": "+0xA"
+   },
+   "mode": "Incandescent",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF808",
+    "offset": "0xF808",
+    "relative": "+0x8"
+   }
+  },
+  "0x8": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF80E",
+    "offset": "0xF80E",
+    "relative": "+0xE"
+   },
+   "mode": "Underwater",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF80C",
+    "offset": "0xF80C",
+    "relative": "+0xC"
+   }
+  },
+  "0x8001": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7FE",
+    "offset": "0xF7FE",
+    "relative": "-0x2"
+   },
+   "mode": "Fluorescent 1",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7FC",
+    "offset": "0xF7FC",
+    "relative": "-0x4"
+   }
+  },
+  "0x8002": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF802",
+    "offset": "0xF802",
+    "relative": "+0x2"
+   },
+   "mode": "Fluorescent 2",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF800",
+    "offset": "0xF800",
+    "relative": "+0x0"
+   }
+  },
+  "0x8003": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF806",
+    "offset": "0xF806",
+    "relative": "+0x6"
+   },
+   "mode": "Fluorescent 3",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF804",
+    "offset": "0xF804",
+    "relative": "+0x4"
+   }
+  },
+  "0x8006": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7FA",
+    "offset": "0xF7FA",
+    "relative": "-0x6"
+   },
+   "mode": "Shade",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7F8",
+    "offset": "0xF7F8",
+    "relative": "-0x8"
+   }
+  },
+  "0x8007": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7F2",
+    "offset": "0xF7F2",
+    "relative": "-0xE"
+   },
+   "mode": "Color temperature",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7F0",
+    "offset": "0xF7F0",
+    "relative": "-0x10"
+   }
+  },
+  "0x8008": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7E6",
+    "offset": "0xF7E6",
+    "relative": "-0x1A"
+   },
+   "mode": "Custom 1",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7E4",
+    "offset": "0xF7E4",
+    "relative": "-0x1C"
+   }
+  },
+  "0x8009": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7EA",
+    "offset": "0xF7EA",
+    "relative": "-0x16"
+   },
+   "mode": "Custom 2",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7E8",
+    "offset": "0xF7E8",
+    "relative": "-0x18"
+   }
+  },
+  "0x800A": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7EE",
+    "offset": "0xF7EE",
+    "relative": "-0x12"
+   },
+   "mode": "Custom 3",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7EC",
+    "offset": "0xF7EC",
+    "relative": "-0x14"
+   }
+  },
+  "0x8020": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7DE",
+    "offset": "0xF7DE",
+    "relative": "-0x22"
+   },
+   "mode": "Auto White Priority",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7DC",
+    "offset": "0xF7DC",
+    "relative": "-0x24"
+   }
+  },
+  "0x8021": {
+   "blue": {
+    "bytes": 1,
+    "c1_offset": "0xF7E2",
+    "offset": "0xF7E2",
+    "relative": "-0x1E"
+   },
+   "mode": "Auto Ambience Priority",
+   "red": {
+    "bytes": 1,
+    "c1_offset": "0xF7E0",
+    "offset": "0xF7E0",
+    "relative": "-0x20"
+   }
+  }
+ }
+}

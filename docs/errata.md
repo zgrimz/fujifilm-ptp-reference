@@ -22,7 +22,7 @@ FilmKit's `0xD185` table omits cells 22, 23, 24, and 26 (Color Space, Monochroma
 
 ### FilmKit's D-Range Priority table is for conversion-profile cell 7
 
-FilmKit's D-Range Priority table (Off 0 / Auto 1 / Weak 2 / Strong 3) is for conversion-profile cell 7, which FilmKit itself calls speculative. It never applies the table to `0xD191`, which it labels unknown. The bank property is Off 0, Weak 1, Strong 2, and Auto `0x8000` [Measured: X-T50] [Owner report: GFX100S]. Cell 7 is open, and libfuji and fujicli give it a different table. For details, see [the conversion profile](06-conversion-profile.md#d-range-priority-cell-7--unknown).
+FilmKit's D-Range Priority table (Off 0 / Auto 1 / Weak 2 / Strong 3) is for conversion-profile cell 7, which FilmKit itself calls speculative. It never applies the table to `0xD191`, which it labels unknown. The bank property is Off 0, Weak 1, Strong 2, and Auto `0x8000` [Measured: X-T50] [Owner report: GFX100S]. libfuji and fujicli give cell 7 a different table, and an X-T30 fits theirs and not FilmKit's: `1` and `2` gave outputs tagged Weak and Strong. [Published: an X-T30 owner's report, fw 2.01, 2026-12-01 and 2026-12-02, rawji over USB, its ExifTool readings of the outputs] Other bodies, `3`, and an Auto value are untested. For details, see [the conversion profile](06-conversion-profile.md#d-range-priority-cell-7--unknown).
 
 ### `0xD1A3` is Lens Modulation Optimizer, not Long Exposure NR, and its Off value is `2`, not `0`
 
@@ -48,7 +48,7 @@ This is a comment in FilmKit's source. It names no body, and FilmKit's own write
 
 ### A DR write doesn't corrupt a render as such
 
-The fork stops writing cell 6, saying any DR write on a DR100 shot turns the output green or yellow. A DR equal to or lower than the frame's own renders clean; only a higher one doesn't. [Captured: X-T50 fw 1.32, 2026-09-07 conversion capture, X RAW Studio writing 200 onto a DR400 frame] [Measured: X-T50]
+The fork stops writing cell 6, saying any DR write on a DR100 shot turns the output green or yellow. A DR equal to or lower than the frame's own renders clean; only a higher one doesn't. [Captured: X-T50 fw 1.32, 2026-09-07 conversion capture, X RAW Studio writing 200 onto a DR400 frame] [Measured: X-T50] On an X-T30, a frame shot at DR Auto, where the camera chose DR100, written `100` gave an output with mean R/G/B of 82/111/140, where `200` and `400` gave 9/106/74 and 6/106/69. [Published: an X-T30 owner's report, fw 2.01, 2026-12-01 and 2026-12-02, rawji over USB, its ExifTool readings and image statistics of the outputs]
 
 ## rawji
 
@@ -56,21 +56,21 @@ The fork stops writing cell 6, saying any DR write on a DR100 shot turns the out
 
 rawji places index 0 at `0x201`; FilmKit places its index 0 at `0x1FD` and numbers one higher. Both address the same bytes. The trouble comes from combining one project's base with the other's indices. The fixed base is `0x1FD`. For details, see [the conversion profile](06-conversion-profile.md#numparams-means-different-things-in-each-direction).
 
-### rawji's IOPCode test misses an X-Processor 5 body
+### At `02cb559`, rawji's IOPCode test misses an X-Processor 5 body
 
-rawji tests `(iopcode & 0x00FFFF00) == 0x00179500` for "X-Processor 5". One X-Processor 5 body fails it: the X-T50 (`FF189504`, measured). The X-T5 passes (`FA179502` in X RAW Studio's own saved profile, `FF179502` read by fujicli), as does the X-H2's `0xD184` (`FF179501`). The X-H1 and the X100F, both X-Processor Pro, share `12`; the GFX100S (X-Processor 4) has `14` and the X-Pro3 `15`. The byte varies within a generation. The listed generation groups are disjoint, so these examples do not establish a cross-generation collision; no general decoder for unfamiliar codes is established. See [the IOPCode evidence](06-conversion-profile.md#the-iopcode).
+At [`02cb559`](https://github.com/pinpox/rawji/blob/02cb559/src/rawji/fuji_profile.py#L96-L98), rawji tests `(iopcode & 0x00FFFF00) == 0x00179500` for "X-Processor 5". One X-Processor 5 body fails it: the X-T50 (`FF189504`, measured). The X-T5 passes (`FA179502` in X RAW Studio's own saved profile, `FF179502` read by fujicli), as does the X-H2's `0xD184` (`FF179501`). The X-H1 and the X100F, both X-Processor Pro, share `12`; the GFX100S (X-Processor 4) has `14` and the X-Pro3 `15`. The byte varies within a generation. The listed generation groups are disjoint, so these examples do not establish a cross-generation collision; no general decoder for unfamiliar codes is established. See [the IOPCode evidence](06-conversion-profile.md#the-iopcode). At [`3914183`](https://github.com/pinpox/rawji/blob/3914183/src/rawji/fuji_enums.py#L473-L499), rawji has no IOPCode test: it chooses between free Kelvin and the presets by the model named in the RAF's header; see [color temperature, cell 15](06-conversion-profile.md#color-temperature-cell-15).
 
-### rawji writes a UI enumeration into cell 6 and `0` into cell 11
+### At `02cb559`, rawji writes a UI enumeration into cell 6 and `0` into cell 11
 
-rawji rebuilds every profile from defaults rather than patching the camera's, so each conversion sends cell 6 = `1`, `2`, or `3` for DR100/200/400, cell 11 = `0`, and cell 1 = `2`. The established non-HDR cell-6 encoding here is the percentage `100`, `200`, or `400` [Measured: X-T50]; what rawji's `1`, `2`, and `3` render as is untested here. Cell 11 takes `1` or `2` [Published: libfuji] [Measured: X-T50]; what `0` does is untested.
+At [`02cb559`](https://github.com/pinpox/rawji/blob/02cb559/src/rawji/fuji_profile.py#L149-L248), rawji rebuilds every profile from defaults rather than patching the camera's, so each conversion sends cell 6 = `1`, `2`, or `3` for DR100/200/400, cell 11 = `0`, and cell 1 = `2`. The established non-HDR cell-6 encoding here is the percentage `100`, `200`, or `400` [Measured: X-T50]. On an X-T30, `1`, `2`, and `3` each rendered as DR100: outputs tagged Manual with `DevelopmentDynamicRange` 100 and the mean grey of the `100` output. [Published: an X-T30 owner's report, fw 2.01, 2026-12-01 and 2026-12-02, rawji over USB, its ExifTool readings and image statistics of the outputs] What they render as on another body is untested. Cell 11 takes `1` or `2` [Published: libfuji] [Measured: X-T50]. On that X-T30, `0` with a mode in cell 12 gave outputs whose `WhiteBalance` named the mode, as `2` did. [Published: an X-T30 owner's report, fw 2.01, 2026-12-01 and 2026-12-02, rawji over USB, its ExifTool readings of the outputs] What `0` does on another body is untested. At [`3914183`](https://github.com/pinpox/rawji/blob/3914183/src/rawji/fuji_profile.py#L174-L292), rawji writes the percentage in cell 6, and [lowers a request above the value read from the camera's cell 6 to that value](https://github.com/pinpox/rawji/blob/3914183/src/rawji/__main__.py#L498-L507). When the camera's read is 601, 605, 625, or 629 bytes long, it starts from the cells that read carries in place of its defaults, and writes cell 11 = `1` for a requested as-shot white balance and `2` for any other requested mode. For a read of any other length it still builds from defaults, with cell 11 = `0` and cell 1 = `2`.
 
-### rawji's toning-range notes are wrong
+### At `02cb559`, rawji's toning-range notes are wrong
 
-rawji calls magenta–green an X-Processor 5 control and gives warm–cool ±9 on X-Processor 4. Fujifilm's manuals give both axes to every X-Processor 4 body from the X-Pro3 on, and a GFX100S (X-Processor 4) read MG −1 back from its menu. [Published: Fujifilm manuals] [Owner report: GFX100S fw 2.13, menu-confirmed]
+At [`02cb559`](https://github.com/pinpox/rawji/blob/02cb559/README.md#L130-L131), rawji calls magenta–green an X-Processor 5 control and gives warm–cool ±9 on X-Processor 4. Fujifilm's manuals give both axes to every X-Processor 4 body from the X-Pro3 on, and a GFX100S (X-Processor 4) read MG −1 back from its menu. [Published: Fujifilm manuals] [Owner report: GFX100S fw 2.13, menu-confirmed] At [`3914183`](https://github.com/pinpox/rawji/blob/3914183/README.md#L184-L189), rawji gives warm–cool alone to the X-T3, the X-T30, and the GFX100 before firmware 4.00, and both axes to the X-Pro3, X100V, X-T4, X-S10, and later bodies. It cites this record for that, so the agreement isn't a second source.
 
 ### Cell 21 isn't reserved
 
-rawji names it `Reserved20`; it's Lens Modulation Optimizer. [Captured: X-T50 fw 1.31, X-T30 fw 2.01]
+At [`02cb559`](https://github.com/pinpox/rawji/blob/02cb559/src/rawji/fuji_profile.py#L125), rawji names it `Reserved20`; it's Lens Modulation Optimizer. [Captured: X-T50 fw 1.31, X-T30 fw 2.01] Written through rawji on an X-T30, `1` gave an output tagged On and `0` one tagged Off. [Published: an X-T30 owner's report, fw 2.01, 2026-12-01 and 2026-12-02, rawji over USB, its ExifTool readings of the outputs] At [`3914183`](https://github.com/pinpox/rawji/blob/3914183/src/rawji/fuji_profile.py#L150), rawji names it `LensModulationOpt`, `1` On and `2` Off.
 
 ## libfuji
 
@@ -90,7 +90,7 @@ The files are 601 bytes, 23 cells, and IOPCode `FF129504`; X RAW Studio's own sa
 
 ### Dynamic range has an Auto value on the bank surface
 
-Both projects model dynamic range as percentages (or a 1/2/3 UI enumeration) with no Auto. No working Auto encoding is established for the conversion profile here, while `0xD190` holds `0xFFFF` for DR Auto. [Measured: X-T50] [Owner report: GFX100S] Neither project writes camera banks, so neither would have met it.
+Both projects model dynamic range as percentages (or a 1/2/3 UI enumeration) with no Auto. The enumeration is rawji's at [`02cb559`](https://github.com/pinpox/rawji/blob/02cb559/src/rawji/fuji_enums.py#L212-L216); at [`3914183`](https://github.com/pinpox/rawji/blob/3914183/src/rawji/fuji_enums.py#L213-L217) rawji holds the percentages. No working Auto encoding is established for the conversion profile here, while `0xD190` holds `0xFFFF` for DR Auto. [Measured: X-T50] [Owner report: GFX100S] Neither project writes camera banks, so neither would have met it.
 
 ## libgphoto2
 

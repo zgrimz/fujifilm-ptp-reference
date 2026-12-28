@@ -18,6 +18,7 @@ STRAYS = (
     "fixtures/DSCF0001.RAF", "fixtures/dscf0002.raf", "fixtures/DSCF0003.Raf",
     "bankprobe-20261019-120000.json", "tools/bankprobe-run.txt", "backups/bankprobe-X-T50-C7-20261019.json",
     "tools/__pycache__/ptpcap.cpython-313.pyc", "docs/.DS_Store",
+    "settings-mapper-runs/map-X-T50-1.32-20261116-000000/raw/0000.bin",
 )
 # Files that belong in the record and share a stem, suffix fragment or directory with a stray.
 KEPT = ("README.md", "tools/ptpcap.py", "evidence/report.json", "captures/transcript.txt", "fixtures/jpeg/sample.jpg",

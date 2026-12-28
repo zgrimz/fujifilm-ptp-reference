@@ -1,0 +1,31 @@
+{
+ "public": true,
+ "body": "X100VI fw 1.10",
+ "source": "maam00/dialin-tools docs/FUJIFILM-PROTOCOL.md at 848a651c926a44c6f7b5bc1d1f44b27e8a50b959, sections 4.1-4.3 and 4.6: hardware-verified by that project on one X100VI fw 1.10, 2026-10-09 to 2026-10-13. Fields it tags HYPOTHESIS (Smooth Skin, monochrome toning, image size and ratio) are left out.",
+ "url": "https://github.com/maam00/dialin-tools/blob/848a651c926a44c6f7b5bc1d1f44b27e8a50b959/docs/FUJIFILM-PROTOCOL.md?plain=1#L533-L695",
+ "note": "For comparison only. dialin-tools says never to apply these offsets, codes or checksum model to another model or firmware; a match on an X-T50 is a measurement of the X-T50, not a reason to assume the rest.",
+ "file_size": 70524,
+ "bank_count": 7,
+ "stride": "0x400",
+ "checksum_offset": "0x108",
+ "c1_name_offset": "0xF9E5",
+ "c1_fields": {
+  "0xD192": "0xF864",
+  "0xD190": "0xF874",
+  "0xD191": "0xF876",
+  "0xD19F": "0xF877",
+  "0xD1A0": "0xF879",
+  "0xD19D": "0xF87B",
+  "0xD19E": "0xF87D",
+  "0xD196": "0xF87F",
+  "0xD197": "0xF880",
+  "0xD195": "0xF881",
+  "0xD1A2": "0xF82E",
+  "0xD1A1": "0xF82B",
+  "0xD18F": "0xF832",
+  "0xD199": "0xF7F1",
+  "0xD19C": "0xF78C",
+  "0xD19A": "0xF7F3",
+  "0xD19B": "0xF7F5"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "public": true,
+ "body": "X-E5 fw 1.12",
+ "source": "This record's docs/12-settings-file.md: an X-E5 owner's desktop-mapper runs on fw 1.12, 2026-12-15 and 2026-12-20, each a standard sweep of C1 with ISO then set by hand into C1, and the profiles settings_mapper.py analyze rebuilt from them. Owner report; the profiles are evidence/xe5-20261215-settings-profile and evidence/xe5-20261220-settings-profile.",
+ "note": "Image Size and Image Quality are left out, as in the X-T50's file: the mapper reports one offset per setting, the byte that changed in the most of the run's writes, and on this body each write changed other bytes too. Monochromatic Color (0xD193, 0xD194) is the second run's alone: in the first the camera refused every write. The white balance shift offsets are the Auto entry's, the mode the mapper sets before sweeping them. ISO has no bank property; c1_by_hand gives the byte that changed with each ISO the owner set by hand and saved into C1.",
+ "file_size": 70524,
+ "bank_count": 7,
+ "stride": "0x400",
+ "checksum_offset": "0x120",
+ "c1_name_offset": "0xF9AD",
+ "c1_fields": {
+  "0xD190": "0xF85C",
+  "0xD191": "0xF85E",
+  "0xD192": "0xF84B",
+  "0xD193": "0xF858",
+  "0xD194": "0xF85A",
+  "0xD195": "0xF869",
+  "0xD196": "0xF867",
+  "0xD197": "0xF868",
+  "0xD198": "0xF86B",
+  "0xD199": "0xF7D6",
+  "0xD19A": "0xF7D8",
+  "0xD19B": "0xF7DA",
+  "0xD19C": "0xF784",
+  "0xD19D": "0xF863",
+  "0xD19E": "0xF865",
+  "0xD19F": "0xF85F",
+  "0xD1A0": "0xF861",
+  "0xD1A1": "0xF810",
+  "0xD1A2": "0xF815",
+  "0xD1A3": "0xF7A7",
+  "0xD1A4": "0xF7A5"
+ },
+ "c1_by_hand": {
+  "iso": "0xF882"
+ }
+}

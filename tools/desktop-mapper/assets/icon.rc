@@ -1,0 +1,2 @@
+// The Windows program's icon, shown in File Explorer and on the taskbar.
+1 ICON "icon.ico"

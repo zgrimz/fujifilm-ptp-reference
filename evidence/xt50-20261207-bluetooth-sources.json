@@ -1,0 +1,86 @@
+{
+ "format": "private-source-inventory-v1",
+ "inventoryId": "xt50-20261207-bluetooth",
+ "retrievalDateLocal": "2026-12-28",
+ "archive": "maintainers' private archive",
+ "revision": "a68e06d06e66a43a42bdec5318914faa5ae403d4",
+ "directory": "hardware-runs/bluetooth-push-x-t50-2026-12-07",
+ "access": "private",
+ "originalsIncluded": false,
+ "retrievedDirectoryFileCount": 12,
+ "inventoryScope": "Every file of the directory: the folder README, four copies of the maintainers' iOS client's store of Bluetooth restores (each entry the untouched backup and the file sent), and the client's camera reports, problem reports and USB property report. The runs are from 2026-12-07 and 2026-12-08 in the maintainers' local time; the dates in file names are UTC. A file whose archive name carries a UTC time is named by its UTC date and its place in time order among the directory's files of the same kind from that date. Hashes identify entire evidence files, not device identities.",
+ "artifacts": [
+  {
+   "path": "README.md",
+   "bytes": 7427,
+   "sha256": "bc6696bc681fadee3bd0820fc7de78ff2851269201fe13c42d25a4d35548eeca",
+   "gitBlob": "defb910e6c1bea8e3d1f457374a3dcbc1949235e"
+  },
+  {
+   "path": "camera-report-2026-12-08-1.json",
+   "bytes": 188698,
+   "sha256": "9630f503c036b7ee2e18c6906f96560571c378452fc1060a690c789e3fafae4f",
+   "gitBlob": "2bcabdc8d32bdd5c57932d011dfbde6be9183887"
+  },
+  {
+   "path": "camera-report-2026-12-08-2.json",
+   "bytes": 113157,
+   "sha256": "287f7ecfce2a0394307b524e16b8eb2eb57da82d195ebd061a04e3144a234886",
+   "gitBlob": "8f64e80ff3fd853034be2e5d83b75b47fc3a969b"
+  },
+  {
+   "path": "camera-report-2026-12-08-3.json",
+   "bytes": 113000,
+   "sha256": "e4c03b74015ab80f34cb38864b5b34fc140745392d29af6dc3b9917a903e9702",
+   "gitBlob": "41ff5dbb4c0a038e523aecd22c92393d97da54bf"
+  },
+  {
+   "path": "problem-report-2026-12-08-1.txt",
+   "bytes": 49520,
+   "sha256": "749ae04b7487bb1ce0b2e6d41aa741b1c09218acc28554551247d3f7d10939d3",
+   "gitBlob": "999468ee70e344653878fc8af73e38ca3ed88739"
+  },
+  {
+   "path": "problem-report-2026-12-08-2.txt",
+   "bytes": 40636,
+   "sha256": "0bd6ae3820618a274ccc4c3642b29f4a95e0c6ebd005810af2a789faf9b63e3e",
+   "gitBlob": "e0b85c1bc67d4ce816cc871f7d7526505dad647b"
+  },
+  {
+   "path": "problem-report-2026-12-08-3.txt",
+   "bytes": 36848,
+   "sha256": "860f6a5b4cc3e585a188d388e2095de732187e9ff130f5c325565eb6b7e0768f",
+   "gitBlob": "173d1beb375c3028b697c811fadd29191df6f415"
+  },
+  {
+   "path": "property-report-C2-2026-12-08-1.txt",
+   "bytes": 3535,
+   "sha256": "bdc886d419701a943c936abeb36317796cdaa768d5c91c45dd5f1391d44eaa9d",
+   "gitBlob": "c95dd3b5012e76dfd060785faa50f994f18d0f7d"
+  },
+  {
+   "path": "pushes-2026-12-08-1.json",
+   "bytes": 51670,
+   "sha256": "940cb24c1b3dc60273ef5f80acbb1c4a3d9ae5f0a7a4ff53c8c3d6828e706572",
+   "gitBlob": "3dee4ee91fd306684a7918a8858eadf6337f551c"
+  },
+  {
+   "path": "pushes-2026-12-08-2.json",
+   "bytes": 53802,
+   "sha256": "722b2ced42d4eca7e28de51b403f328d261faf47ad85313c9d4dfbdd937b806c",
+   "gitBlob": "96629266228a8b1a250e5906212479970dd4fe85"
+  },
+  {
+   "path": "pushes-2026-12-08-3.json",
+   "bytes": 53912,
+   "sha256": "a93889d42f9d2bdd5c038d538d60898ee93dd98a0b80215a8ddae02da92f8d18",
+   "gitBlob": "4b54f9cb8aeee1bb809d7ec20e63f2ecd844d3c8"
+  },
+  {
+   "path": "pushes-2026-12-08-4.json",
+   "bytes": 53958,
+   "sha256": "76cb85a442c2d9f05fdc300630431f4b4ac852e949e0ed3da400019430343307",
+   "gitBlob": "8fb511886d5813f02ec124c20844007c01a5b93c"
+  }
+ ]
+}

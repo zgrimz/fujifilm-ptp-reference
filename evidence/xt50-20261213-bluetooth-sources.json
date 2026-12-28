@@ -1,0 +1,50 @@
+{
+ "format": "private-source-inventory-v1",
+ "inventoryId": "xt50-20261213-bluetooth",
+ "retrievalDateLocal": "2026-12-28",
+ "archive": "maintainers' private archive",
+ "revision": "a68e06d06e66a43a42bdec5318914faa5ae403d4",
+ "directory": "hardware-runs/bluetooth-push-x-t50-2026-12-13",
+ "access": "private",
+ "originalsIncluded": false,
+ "retrievedDirectoryFileCount": 6,
+ "inventoryScope": "Every file of the directory: the folder README and five copies of the maintainers' iOS client's store of Bluetooth restores (each entry the untouched backup and the file sent), which cover the restores of 2026-12-13 to 2026-12-15 in the maintainers' local time and still hold two entries from 2026-12-08; the dates in file names are UTC. A file whose archive name carries a UTC time is named by its UTC date and its place in time order among the directory's files of the same kind from that date. Hashes identify entire evidence files, not device identities.",
+ "artifacts": [
+  {
+   "path": "README.md",
+   "bytes": 8815,
+   "sha256": "c0291e59dbea63f02253f36f63916412e00dc14f1a2a2ef5bb19509ea9342b39",
+   "gitBlob": "7a17d32238ca5480fc016e0f74db7189101da452"
+  },
+  {
+   "path": "pushes-2026-12-13-1.json",
+   "bytes": 32812,
+   "sha256": "88db9f57f0473803849dcd014d858c80d2afcc6982fda8444bdf43f87a73aa03",
+   "gitBlob": "c08734ef8fb5f0fcf39727da0c4da77e7ca3fa51"
+  },
+  {
+   "path": "pushes-2026-12-15-1.json",
+   "bytes": 38365,
+   "sha256": "cde0523d3a891e517efbebda28e9a1691255ba8c8c032ff23ddecae2618ff7de",
+   "gitBlob": "8bfea7a97b124c657f72ade93aa5dda3dd648b1e"
+  },
+  {
+   "path": "pushes-2026-12-15-2.json",
+   "bytes": 49475,
+   "sha256": "1007be4d30c4b8563333dc0895fe5c4dc3a6f9cc4d18b77e25efe591ac620aa2",
+   "gitBlob": "851122f0799d22e8fa919192bad1dad1f720082a"
+  },
+  {
+   "path": "pushes-2026-12-15-3.json",
+   "bytes": 55394,
+   "sha256": "fd7ece4f53aed0358a5c3ce254c095cbd466bec6ab5a6d3e257a9af762fa49ae",
+   "gitBlob": "9c3e1ae5634fbe151b4940a41d78e920a473ec43"
+  },
+  {
+   "path": "pushes-2026-12-15-4.json",
+   "bytes": 55659,
+   "sha256": "1ff813728699997efe74b201da730aa885ee824ad222c0e203de1c440d21567f",
+   "gitBlob": "da8f833f13cbbc59575b571bcafaa5fcf14dd658"
+  }
+ ]
+}

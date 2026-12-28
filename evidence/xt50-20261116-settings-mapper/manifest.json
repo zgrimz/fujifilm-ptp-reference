@@ -1,0 +1,92 @@
+{
+ "format": "fuji-settings-mapper-sanitized-package-v1",
+ "evidenceId": "xt50-20261116-settings-mapper",
+ "evidenceKind": "measured_original_sanitized_derivative",
+ "source": {
+  "access": "private archive",
+  "archiveDirectory": "hardware-runs/settings-mapper-x-t50-2026-11-16",
+  "revision": "c14f5280fb5d99c3b892423d13043cd989ea6a78",
+  "inventory": "../xt50-20261116-sources.json",
+  "inventorySha256": "fb79dee8c280c2e96544e475beeae756d00ce227c96cda3ffc56a8cff25c13bf",
+  "filesRead": 411
+ },
+ "camera": {
+  "model": "X-T50",
+  "firmware": "1.32",
+  "provenance": "original_report",
+  "usbMode": "USB RAW CONV./BACKUP RESTORE, required by the tool; not recorded per run"
+ },
+ "conditions": {
+  "autoUpdateCustomSetting": "operator-reported per run; see runs.json",
+  "lens": "operator-reported per run, not in the originals; see runs.json",
+  "iso": null,
+  "imageFormat": null,
+  "shootingBank": null
+ },
+ "time": {
+  "runOrder": "start order within the day, from the archive's directory names",
+  "startTimes": "left out",
+  "perDownloadTimestamps": "absent"
+ },
+ "coverage": {
+  "runs": 5,
+  "downloads": 406,
+  "steps": 366,
+  "transitionsWithinRuns": 401,
+  "transitionsBetweenRuns": 4,
+  "withinRunTransitionsWithChanges": 366,
+  "transcriptsRead": 0
+ },
+ "interpretation": {
+  "offsets": "absolute file offsets; relative ones are from the bank record's start, 0xF800 + (bank - 1) * 0x400",
+  "bankSettingBytes": "byte values only for offsets from 0x80 before C6's and C7's records up to their names",
+  "nameBytesChanged": "a count per bank; name bytes are never copied",
+  "otherOffsets": "offsets outside those regions and the checksum, without values",
+  "checksum": "the low u16 at 0x108; lowDelta and sums are mod 65536; the whole-file constant is withheld",
+  "between-run transitions": "step is null: the tool wrote nothing between the runs",
+  "originalUnsigned": "the bank's value before the sweep, from the step log",
+  "nameLength": "length of the name the step wrote or compared; the text is omitted"
+ },
+ "transform": {
+  "generator": "export.py",
+  "generatorSha256": "ac3d195d532cc70ca6707b6a4edf30c4c19132e6693944cada90811ea2a4051a",
+  "sharedGenerator": "../settings_mapper_package.py",
+  "sharedGeneratorSha256": "db7114ee775764aa80d0d4d79f02e95ddff71eddfb36c53ac44aeff3e6f3e06d",
+  "originalUnchanged": true,
+  "losslessBackup": false,
+  "omissions": [
+   "settings files",
+   "serial number and header identity strings beyond model and version",
+   "names and every name byte",
+   "byte values outside the allowlisted bank regions",
+   "the checksum's whole-file constant and absolute values",
+   "transcripts",
+   "bank backups",
+   "analysis-private.json",
+   "profile.json and expectation-check.json, which the derived files supersede"
+  ],
+  "generatedFacts": "No times, conditions or observations are invented; lens and AUTO UPDATE are labeled as the operator's account."
+ },
+ "artifacts": {
+  "runs.json": {
+   "sha256": "e3e5d267936a4ad1c410019c41316fab2bf60405f7fbb7e08d1c3d3a3c17f0d7",
+   "bytes": 2463
+  },
+  "steps.jsonl": {
+   "sha256": "42db495ea3d5684ce2a7e8c323c12bc07465029c23dcdaba2184671d25cc6165",
+   "bytes": 81854
+  },
+  "downloads.jsonl": {
+   "sha256": "c164f0ea593576ef95479bb45506d73ead63822fc33ce4f477e6f0a52101f70a",
+   "bytes": 101796
+  },
+  "changes.jsonl": {
+   "sha256": "5839eaad02075e4bbdc0dbcaa7a6cf3bc55d96fee808212d0a8a84a1d4ee3e9c",
+   "bytes": 162011
+  },
+  "checksum.json": {
+   "sha256": "2f759f2243cd10ecd97e8b6aa4ff74c59915abe08aced6ea45031c511703595e",
+   "bytes": 441
+  }
+ }
+}

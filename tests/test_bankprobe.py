@@ -590,6 +590,88 @@ class BankprobeTests(unittest.TestCase):
             bp.cmd_restore(self.cam, args(file=str(path)))
         self.assertEqual(self.cam.writes, [])
 
+    LACKED = {0xD18E, 0xD18F, 0xD1A3, 0xD1A4}  # the four an X100V answers 0x200A for
+
+    def lacking_body_backup(self):
+        """C1's snapshot from a body that lacks LACKED, written as bank_to_json writes it, then C1 changed."""
+        self.cam.missing = set(self.LACKED)
+        document = bp.bank_to_json(self.cam, self.cam.read_bank(1))
+        self.cam.banks[1]["props"].update({0xD192: 2, 0xD190: 200, 0xD191: 1})
+        self.cam.writes.clear()
+        return document
+
+    def test_restore_skips_the_properties_a_body_lacks(self):
+        document = self.lacking_body_backup()
+        self.assertEqual({c: document["props"][c] for c in ("0xD18E", "0xD18F", "0xD1A3", "0xD1A4")},
+                         dict.fromkeys(("0xD18E", "0xD18F", "0xD1A3", "0xD1A4")))
+        self.assertEqual(document["refused"], dict.fromkeys(("0xD18E", "0xD18F", "0xD1A3", "0xD1A4"), "0x200A"))
+        path = Path(self.temp.name) / "lacking.json"
+        path.write_text(json.dumps(document))
+        result = bp.cmd_restore(self.cam, args(file=str(path)))
+        self.assertTrue(result["exact"])
+        self.assertEqual({c["code"] for c in result["checks"] if c["status"] == "absent"}, self.LACKED)
+        self.assertEqual((self.cam.banks[1]["props"][0xD192], self.cam.banks[1]["props"][0xD190]), (1, 100))
+        self.assertFalse(self.LACKED & {code for _, code, _ in self.cam.writes})
+        self.assertIn("skipped as absent (the snapshot records 0x200A): 0xD18E, 0xD18F, 0xD1A3, 0xD1A4",
+                      self.output.getvalue())
+
+    def test_a_null_property_is_refused_unless_refused_0x200a(self):
+        document = self.lacking_body_backup()
+        cases = {
+            "null with no refused entry": lambda d: d["refused"].pop("0xD18E"),
+            "null refused with another code": lambda d: d["refused"].update({"0xD18E": "0x2002"}),
+            "refused entry for a property with a value": lambda d: d["refused"].update({"0xD192": "0x200A"}),
+            "refused entry for a property outside the bank": lambda d: d["refused"].update({"0xD1A5": "0x200A"}),
+            "refused not an object": lambda d: d.update(refused=["0xD18E"]),
+        }
+        path = Path(self.temp.name) / "refused.json"
+        for name, mutate in cases.items():
+            with self.subTest(name):
+                bad = copy.deepcopy(document)
+                mutate(bad)
+                with self.assertRaises(bp.PTPError):
+                    bp.json_to_bank(bad)
+                path.write_text(json.dumps(bad))
+                with self.assertRaises(bp.PTPError):
+                    bp.cmd_restore(self.cam, args(file=str(path)))
+                self.assertEqual(self.cam.writes, [])
+
+    def test_a_property_recorded_absent_that_now_answers_is_reported_as_a_mismatch(self):
+        saved = bp.json_to_bank(self.lacking_body_backup())
+        self.cam.missing = set()
+        result = bp.restore_bank(self.cam, saved)
+        self.assertFalse(result["exact"])
+        self.assertEqual({c["code"] for c in result["checks"] if c["status"] == "mismatched"}, self.LACKED)
+        self.assertFalse(self.LACKED & {code for _, code, _ in self.cam.writes})
+        self.assertIn("0xD18E now answers", self.output.getvalue())
+        self.assertIn("another body or firmware", self.output.getvalue())
+
+    def test_restore_with_every_property_present_is_unchanged(self):
+        """The writes, their order and the output of a restore of a bank with all 23 properties, as they were
+        before restore learned to skip a property the body lacks."""
+        saved = self.cam.read_bank(1)
+        self.cam.banks[1]["name"] = bp.ptp_string("CHANGED")
+        self.cam.banks[1]["props"].update({0xD192: 2, 0xD190: 200, 0xD191: 1, 0xD19D: 10, 0xD1A0: 20})
+        self.cam.writes.clear()
+        start = len(self.output.getvalue())
+        result = bp.restore_bank(self.cam, saved)
+        name = bp.ptp_string("C1 original")
+        self.assertEqual(self.cam.writes, [
+            (1, 0xD18C, 1), (1, 0xD18C, 1), (1, 0xD18D, name), (1, 0xD191, 0), (1, 0xD191, 0),
+            (1, 0xD190, 100), (1, 0xD192, 1), (1, 0xD19D, 0), (1, 0xD1A0, 0), (1, 0xD18D, name), (1, 0xD18C, 1)])
+        self.assertEqual(self.output.getvalue()[start:].splitlines(), [
+            "  restoring bank C1 ('C1 original')",
+            "    0xD191 D-Range Priority       <- 0x0000 (0)     matched   0x2001 OK  reads 0x0000 (0)",
+            "    0xD191 D-Range Priority       <- 0x0000 (0)     matched   0x2001 OK  reads 0x0000 (0)",
+            "        priority off before Dynamic Range",
+            "    0xD190 Dynamic Range          <- 0x0064 (100)   matched   0x2001 OK  reads 0x0064 (100)",
+            "    0xD192 Film Simulation        <- 0x0001 (1)     matched   0x2001 OK  reads 0x0001 (1)",
+            "    0xD19D Highlight Tone         <- 0x0000 (0)     matched   0x2001 OK  reads 0x0000 (0)",
+            "    0xD1A0 Sharpness              <- 0x0000 (0)     matched   0x2001 OK  reads 0x0000 (0)",
+            "  restore: all 24 name/settings fields exactly match the snapshot; power-cycle persistence not tested"])
+        self.assertTrue(result["exact"])
+        self.assertEqual({c["status"] for c in result["checks"]}, {"exact"})
+
     def test_auto_update_state_is_recorded_and_unknown_limits_conclusion(self):
         rep = bp.Report()
         bp.test_no_name_control(self.cam, args(auto_update="unknown"), rep)

@@ -1,6 +1,6 @@
 # Evidence index
 
-This folder holds the record's own hardware evidence in sanitized form: the [report schema](report-schema.md) for contributed USB observations, the [GFX100S menu photographs note](gfx100s-monochromatic-color-menu.md), and the seven X-T50 bankprobe packages, two client-report packages, and 29 client-trace packages listed in [Available X-T50 packages](#available-x-t50-packages), and the eleven GFX100S and X-T20 packages listed in [Available owner-report packages](#available-owner-report-packages). The [write-timing note](write-timing.md) draws on every published client trace. [Open questions](../docs/open-questions.md) lists the experiments still wanted and [errata](../docs/errata.md) the corrections made; this page covers what is published, how to read it, and how to add a package.
+This folder holds the record's own hardware evidence in sanitized form: the [report schema](report-schema.md) for contributed USB observations, the [GFX100S menu photographs note](gfx100s-monochromatic-color-menu.md), and the seven X-T50 bankprobe packages, two client-report packages, 29 client-trace packages, and one settings-file package listed in [Available X-T50 packages](#available-x-t50-packages), the eleven GFX100S and X-T20 packages listed in [Available owner-report packages](#available-owner-report-packages), and the two X-E5 settings-profile packages under [Client settings-profile packages](#client-settings-profile-packages). Seven source inventories identify originals that have no package; they are under [Source inventories without a package](#source-inventories-without-a-package). The [write-timing note](write-timing.md) draws on every published client trace. [Open questions](../docs/open-questions.md) lists the experiments still wanted and [errata](../docs/errata.md) the corrections made; this page covers what is published, how to read it, and how to add a package.
 
 Original availability and claim verification are separate. A published original establishes what was recorded, not a proposed mechanism, a missing camera condition, or behavior on another body. Evidence tags keep their meanings.
 
@@ -8,7 +8,7 @@ Keep immutable originals in a backed-up private archive outside this repository 
 
 ## Available X-T50 packages
 
-The five October packages derive from hash-pinned originals in the maintainers' private archive at revision `803067ca4b4aefaf9849e4bda0209317a9ff2582` ([inventory](xt50-october-sources.json)), the October 19 10:27 bankprobe package from revision `c2e865e72c451688851a4c6706739a018c524f7a` ([inventory](xt50-20261019-sources.json)), the 12:50 client-report package from revision `2a3d1221d130e8d7cddf02f9f746dfe8adfa147b` ([inventory](xt50-20261019-client-sources.json)), the October 19 13:38 bankprobe package from revision `1d491480ea2e108d45f9e9d0eea0d241ee750e13` ([inventory](xt50-20261019-133848-sources.json)), and the 14:05 client-report package from revision `50dabec6c251f39d30a6c962daafd4c71c7bde7d` ([inventory](xt50-20261019-140542-sources.json)). An inventory covers one archive revision and directory, which is why there are five. Each package preserves source-array order, separates response outcome from state verification, documents omissions and unknown conditions, and provides a deterministic exporter that checks the original's hash. The six later bankprobe packages share [export helpers](bankprobe_package.py); the client-report packages have their own [exporter](client_report_package.py), which reuses them. These are historical evidence exports, not new camera tests or recovery backups.
+The five October packages derive from hash-pinned originals in the maintainers' private archive at revision `803067ca4b4aefaf9849e4bda0209317a9ff2582` ([inventory](xt50-october-sources.json)), the October 19 10:27 bankprobe package from revision `c2e865e72c451688851a4c6706739a018c524f7a` ([inventory](xt50-20261019-sources.json)), the 12:50 client-report package from revision `2a3d1221d130e8d7cddf02f9f746dfe8adfa147b` ([inventory](xt50-20261019-client-sources.json)), the October 19 13:38 bankprobe package from revision `1d491480ea2e108d45f9e9d0eea0d241ee750e13` ([inventory](xt50-20261019-133848-sources.json)), the 14:05 client-report package from revision `50dabec6c251f39d30a6c962daafd4c71c7bde7d` ([inventory](xt50-20261019-140542-sources.json)), and the November 16 settings-file package from revision `c14f5280fb5d99c3b892423d13043cd989ea6a78` ([inventory](xt50-20261116-sources.json)). An inventory covers one archive revision and directory, which is why there are six. Each package preserves source-array order, separates response outcome from state verification, documents omissions and unknown conditions, and provides a deterministic exporter that checks the original's hash. The six later bankprobe packages share [export helpers](bankprobe_package.py); the client-report packages have their own [exporter](client_report_package.py), which reuses them, and the settings-file package has [its own](settings_mapper_package.py), which reads a run directory rather than one log. These are historical evidence exports, not new camera tests or recovery backups.
 
 | Package | Selected evidence | Source rows retained |
 |---|---|---:|
@@ -22,6 +22,7 @@ The five October packages derive from hash-pinned originals in the maintainers' 
 | [October 19, 13:38:48](xt50-20261019-133848/README.md) | Both empty-name encodings on a named bank, each followed by a Film Simulation write and its reversal, with the name read after each write | 145 |
 | [October 19, 14:05:42](xt50-20261019-140542/README.md) | Client push and undo through iOS ImageCaptureCore: the three-byte empty name `01 00 00`, 19 bank-setting writes, and the final name read | 325 |
 | [September 6 – October 19, 29 client traces](xt50-client-traces/README.md) | Trace-only packages of the client's other X-T50 camera reports: every transaction with its response and host-measured duration, without the client's records; the basis of the [write-timing note](write-timing.md) | 9,155 |
+| [November 16, settings-file mapping](xt50-20261116-settings-mapper/README.md) | Five `settings_mapper.py` runs: every step and response, every changed byte between downloads (values only in the bank-setting regions), and the checksum arithmetic, without the settings files; the basis of [the settings backup file](../docs/12-settings-file.md) | 366 steps, 406 downloads |
 
 Times are local run times. The bankprobe logs carry no offset and their timezone is unknown; the client reports record UTC, and their rows give each trace start, `16:50:07Z` and `18:05:42Z`, in the maintainers' local time (UTC−4) that their archive file names use. The [October records note](xt50-october-records.md) connects these packages to their original runs and to six unpackaged runs, and gives the source-array position of each cited write and read. The October 16 and 19 packages have no before/after snapshot pair because their originals have none.
 
@@ -65,6 +66,45 @@ Times are the owners' local times: the X-T20 log's first line, which carries no 
 
 `python3 -B -m unittest discover -s tests -p 'test_owner_report_packages.py' -v` runs the integrity and privacy checks for these packages without any original.
 
+## Client settings-profile packages
+
+A client that maps a body's [settings file](../docs/12-settings-file.md) on its own, such as Fuji Cookbook, keeps the files it downloads and shares only a profile in the shape of [`settings-profile.schema.json`](../tools/settings-profile.schema.json). The profile is already the shareable part, so there is nothing to derive from it. The [profile exporter](settings_profile_package.py) publishes one as `profile.json`, keys sorted and the time it was written cut to its date, and `manifest.json`, after matching the private original's hash against its inventory. It refuses the profile unless:
+
+- it passes the schema;
+- it says how the camera was reached, and that the camera wasn't simulated: a Demo Camera profile describes no body;
+- it names the model and firmware;
+- it carries no operator note;
+- every string in it has a form reviewed for that client: a value code, an offset, a setting's display name, an ISO value, or one of the sentences the client writes. Stored bytes longer than eight bytes are refused too. A refusal names the string's path, never its text.
+
+The [desktop mapper](../tools/README.md#desktop-mapper) keeps a run folder and writes no profile. `tools/settings_mapper.py analyze` rebuilds one from the folder, and names in it the program that collected the run (`collected_by`), the USB stack it used, and whether its camera was simulated. The exporter takes such a profile under the same conditions, with the analysis's own sentences reviewed in place of a client's, and only for a collecting program it knows. The mapper's profile of a run of its own names no USB stack and isn't taken.
+
+The manifest names the tag a claim resting on the package carries. A profile from the maintainers' own run supports `[Measured: <body> fw <firmware>, <date>]`; the client records UTC, so the run's `export.py` gives the date in the maintainers' time zone, which must be within a day of it. A profile an owner sends supports `[Owner report: <body> fw <firmware>, Fuji Cookbook settings map]`, and one rebuilt from an owner's desktop-mapper run `[Owner report: <body> fw <firmware>, desktop-mapper settings map]`; either is packaged only once the owner agrees to publication. The offsets are an analysis of downloads that stay private, on the phone or in the maintainers' archive, and ISO values set by hand are labelled as the tester reported them. `tools/settings_mapper.py --expect FILE compare profile.json` compares a profile with a published layout.
+
+| Package | Selected evidence | Coverage |
+|---|---|---|
+| [X-E5, December 15, settings profile](xe5-20261215-settings-profile/README.md) | An owner's desktop-mapper run on firmware 1.12 over WPD: the profile rebuilt from it, with C1's field offsets and stored codes, the checksum's position and rule, fourteen refused Monochromatic Color writes, and ISO set by hand; the basis of [the X-E5 section](../docs/12-settings-file.md#x-e5-from-an-owners-mapping-runs) | 21 of 23 settings mapped, 29 ISO values, 266 downloads in the sweep |
+| [X-E5, December 20, settings profile](xe5-20261220-settings-profile/README.md) | The same owner's second run, with a mapper that tries a Monochromatic Color write before sweeping an axis: the profile rebuilt from it, with both axes placed and stored as 18 − value, and every other offset and code as in the first | 23 of 23 settings mapped, 29 ISO values, 285 downloads in the sweep |
+
+The December 15 X-E5 package derives from the maintainers' private archive at revision `c13b01bab58c9bf4074fe873345f84b5cbee7d97` ([inventory](xe5-20261215-sources.json)). That archive directory holds a scrubbed copy of the run the owner sent, not the files as received: the serial number, the owner's name, the bank names and the other identifying fields of the settings files were replaced by filler of the same length and byte sum before archiving, and the inventory pins the scrubbed files. The December 20 package derives from revision `5f0f6377bf3f6d2e5225f7638f3b929845188e3d` ([inventory](xe5-20261220-sources.json)). That directory holds the run folder as the owner sent it: the mapper that made it writes zero for every byte of a settings file the run didn't change, the serial number included, and filler for the bank names. The owner agreed to publication of the anonymized mapping.
+
+`python3 -B -m unittest discover -s tests -p 'test_settings_profile_package.py' -v` runs the exporter's checks against two Demo Camera profiles in [`fixtures/settings-profile`](../fixtures/settings-profile/README.md) and the integrity checks for the two X-E5 packages, without any original.
+
+## Source inventories without a package
+
+These inventories identify originals in the maintainers' private archive that chapters cite directly. No sanitized package is published for them, so a reader can check which files a claim rests on but not what the files hold. The X-M5 inventory is from revision `da40e7ee871f38ed8b1a060b8ce8c4fa72d1eebc` and the six X-T50 inventories from revision `a68e06d06e66a43a42bdec5318914faa5ae403d4`.
+
+| Inventory | Originals it identifies | Files listed |
+|---|---|---:|
+| [X-M5, October 31](xm5-sources.json) | An owner's camera report and Camera Test result, cited in [the camera chapter](../docs/07-cameras.md#x-m5) | 2 of 3 |
+| [X-T50, November 17, Bluetooth](xt50-20261117-bluetooth-sources.json) | Bluetooth backups, restores, test records, packet logs and USB property reports, November 16 to December 7 | 123 of 127 |
+| [X-T50, November 24, settings mapper](xt50-20261124-settings-mapper-sources.json) | 40 ISO surveys of November 24, and the Kelvin and Monochromatic Color sweep of November 25 | 1,080 of 1,081 |
+| [X-T50, December 7, Bluetooth](xt50-20261207-bluetooth-sources.json) | The maintainers' iOS client's stored Bluetooth restores, with its camera, problem and property reports, December 7 to 8 | 12 of 12 |
+| [X-T50, December 13, Bluetooth](xt50-20261213-bluetooth-sources.json) | The client's stored Bluetooth restores, December 13 to 15 | 6 of 6 |
+| [X-T50, December 20, Bluetooth](xt50-20261220-bluetooth-sources.json) | The client's stored Bluetooth restores, December 20 to 25 | 2 of 2 |
+| [X-T50, December 26, USB reads](xt50-20261226-client-sources.json) | The client's two camera reports of December 26, each with a read of every bank over USB | 2 of 111 |
+
+The X-T50 inventories hold the originals behind [the settings backup file](../docs/12-settings-file.md) and [its Bluetooth transfer](../docs/13-bluetooth-backup.md), except the 2026-11-16 mapping runs, which have [their own inventory](xt50-20261116-sources.json) and package. The five files the Bluetooth and settings-mapper inventories leave out are bank backups; the December 26 inventory lists only the two reports the chapters cite, from a directory that holds the client's other X-T50 reports. In a path, a number in start order stands in for the time of day the archive's own name carries; each inventory's `inventoryScope` gives the rule.
+
 ## Requests to upstream authors
 
 These are work items, not messages already sent. When you add a later clarification, preserve the pinned revisions in [SOURCES](../SOURCES.md#inspected-revisions-and-source-paths) so the change in evidence stays reviewable.
@@ -75,7 +115,7 @@ These are work items, not messages already sent. When you add a later clarificat
 
 ## Adding and closing an evidence package
 
-1. Give the package an identifier of its own (the run's local start time, as described earlier).
+1. Give the package an identifier of its own: the body, the run's date, and what it covers, as in `xt50-20261116-settings-mapper`. A new package carries dates and no time of day, in its identifier, its file names, its fields and its inventory's paths: number a day's runs in the order they started, and state a gap between two events as a duration. The packages of September and October keep the start times they were published with.
 2. Record the observation date separately from the dates the archive was read and analyzed.
 3. Pin the archive revision and calculate a fresh SHA-256 of the original before transforming it.
 4. Record exactly which original entries support each included observation:
